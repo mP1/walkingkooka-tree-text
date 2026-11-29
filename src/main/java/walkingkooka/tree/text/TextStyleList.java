@@ -87,12 +87,15 @@ public final class TextStyleList extends AbstractList<TextStyle>
     @Override
     public TextStyleList subList(final int from,
                                  final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceTextStyles(
-                this.list.subList(
-                    from,
-                    to
+        return (TextStyleList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceTextStyles(
+                    this.list.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }

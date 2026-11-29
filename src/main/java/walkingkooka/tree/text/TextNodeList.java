@@ -88,12 +88,15 @@ public final class TextNodeList extends AbstractList<TextNode>
     @Override
     public TextNodeList subList(final int from,
                                 final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceTextNodes(
-                this.nodes.subList(
-                    from,
-                    to
+        return (TextNodeList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceTextNodes(
+                    this.nodes.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }
