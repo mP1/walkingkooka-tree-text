@@ -18,10 +18,10 @@
 package walkingkooka.tree.text;
 
 import walkingkooka.reflect.PublicClassTesting;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 
 public abstract class TextStylePropertyValueTestCase2<V> extends TextStylePropertyValueTestCase<V>
-    implements JsonNodeMarshallerTesting<V>,
+    implements JsonNodeMarshallerTesting2<V>,
     PublicClassTesting<V> {
 
     TextStylePropertyValueTestCase2() {

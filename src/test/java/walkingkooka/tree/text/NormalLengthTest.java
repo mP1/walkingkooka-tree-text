@@ -153,7 +153,7 @@ public final class NormalLengthTest extends LengthTestCase<NormalLength, Void> {
         return NormalLength.parseNormal(text);
     }
 
-    // JsonNodeMarshallerTesting........................................................................................
+    // JsonNodeMarshallerTesting2.......................................................................................
 
     @Override
     public NormalLength unmarshall(final JsonNode from,

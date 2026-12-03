@@ -27,7 +27,7 @@ import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.TypeNameTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 
 import java.util.Optional;
 import java.util.function.Predicate;
@@ -37,7 +37,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public abstract class LengthTestCase<L extends Length<V>, V> implements PublicClassTesting<L>,
     HashCodeEqualsDefinedTesting2<L>,
     IsMethodTesting<L>,
-    JsonNodeMarshallerTesting<L>,
+    JsonNodeMarshallerTesting2<L>,
     ParseStringTesting<L>,
     ToStringTesting,
     TypeNameTesting<L>,
