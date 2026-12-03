@@ -145,8 +145,8 @@ public final class FontSizeTest extends TextStylePropertyValueTestCase2<FontSize
 
     @Test
     @Override
-    public void testMarshallRoundtripTwice() {
-        this.marshallRoundTripTwiceAndCheck(this.createObject());
+    public void testMarshallUnmarshallTwice() {
+        this.marshallUnmarshallTwiceAndCheck(this.createObject());
     }
 
     @Override

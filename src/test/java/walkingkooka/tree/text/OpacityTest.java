@@ -250,18 +250,18 @@ public final class OpacityTest implements PublicClassTesting<Opacity>,
 
     @Test
     @Override
-    public void testMarshallRoundtripTwice() {
-        this.marshallRoundTripTwiceAndCheck(this.createObject());
+    public void testMarshallUnmarshallTwice() {
+        this.marshallUnmarshallTwiceAndCheck(this.createObject());
     }
 
     @Test
-    public void testMarshallRoundtripTransparent() {
-        this.marshallRoundTripTwiceAndCheck(Opacity.TRANSPARENT);
+    public void testMarshallUnmarshallTransparent() {
+        this.marshallUnmarshallTwiceAndCheck(Opacity.TRANSPARENT);
     }
 
     @Test
-    public void testMarshallRoundtripOpaque() {
-        this.marshallRoundTripTwiceAndCheck(Opacity.OPAQUE);
+    public void testMarshallUnmarshallOpaque() {
+        this.marshallUnmarshallTwiceAndCheck(Opacity.OPAQUE);
     }
 
     @Override

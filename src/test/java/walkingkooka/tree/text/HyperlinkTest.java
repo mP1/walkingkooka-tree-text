@@ -643,7 +643,7 @@ public final class HyperlinkTest extends TextParentNodeTestCase<Hyperlink> {
 
     @Test
     public void testJsonRoundtripAbsoluteUrl() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             Hyperlink.with(
                 Url.parse("https://example.com/123")
             )
@@ -652,7 +652,7 @@ public final class HyperlinkTest extends TextParentNodeTestCase<Hyperlink> {
 
     @Test
     public void testJsonRoundtripRelativeUrl() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             Hyperlink.with(
                 Url.parse("/123/page.html")
             )
@@ -661,7 +661,7 @@ public final class HyperlinkTest extends TextParentNodeTestCase<Hyperlink> {
 
     @Test
     public void testJsonRoundtripDataUrl() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             Hyperlink.with(
                 Url.parse("data:text/plain;base64,SGVsbG8sIFdvcmxkIQ==")
             )
@@ -670,7 +670,7 @@ public final class HyperlinkTest extends TextParentNodeTestCase<Hyperlink> {
 
     @Test
     public void testJsonRoundtripWithChildren() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             Hyperlink.with(URL)
                 .setChildren(
                     Lists.of(

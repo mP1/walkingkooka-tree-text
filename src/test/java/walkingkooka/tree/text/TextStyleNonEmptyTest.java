@@ -2256,7 +2256,7 @@ public final class TextStyleNonEmptyTest extends TextStyleTestCase<TextStyleNonE
 
     @Test
     public void testMarshallWithColorRoundtrip() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             TextStyle.EMPTY
                 .set(
                     TextStylePropertyName.COLOR,
@@ -2267,7 +2267,7 @@ public final class TextStyleNonEmptyTest extends TextStyleTestCase<TextStyleNonE
 
     @Test
     public void testMarshallManyRoundtrip() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             TextStyle.EMPTY
                 .set(TextStylePropertyName.BACKGROUND_COLOR, Color.parse("#123456"))
                 .set(TextStylePropertyName.COLOR, Color.parse("#abcdef"))

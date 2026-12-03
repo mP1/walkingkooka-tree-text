@@ -319,18 +319,18 @@ public final class FontWeightTest extends TextStylePropertyValueTestCase2<FontWe
 
     @Test
     @Override
-    public void testMarshallRoundtripTwice() {
-        this.marshallRoundTripTwiceAndCheck(this.createObject());
+    public void testMarshallUnmarshallTwice() {
+        this.marshallUnmarshallTwiceAndCheck(this.createObject());
     }
 
     @Test
-    public void testMarshallRoundtripBold() {
-        this.marshallRoundTripTwiceAndCheck(FontWeight.BOLD);
+    public void testMarshallUnmarshallBold() {
+        this.marshallUnmarshallTwiceAndCheck(FontWeight.BOLD);
     }
 
     @Test
-    public void testMarshallRoundtripNormal() {
-        this.marshallRoundTripTwiceAndCheck(FontWeight.NORMAL);
+    public void testMarshallUnmarshallNormal() {
+        this.marshallUnmarshallTwiceAndCheck(FontWeight.NORMAL);
     }
 
     @Override
