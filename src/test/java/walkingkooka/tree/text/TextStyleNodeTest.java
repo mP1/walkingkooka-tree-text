@@ -1204,7 +1204,7 @@ public final class TextStyleNodeTest extends TextParentNodeTestCase<TextStyleNod
         return TextStyleNode.class;
     }
 
-    // JsonNodeMarshallerTesting........................................................................................
+    // JsonNodeMarshallerTesting2.......................................................................................
 
     @Override
     public TextStyleNode unmarshall(final JsonNode json,
