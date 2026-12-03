@@ -847,7 +847,7 @@ public final class TextStyleNodeTest extends TextParentNodeTestCase<TextStyleNod
 
     @Test
     public void testJsonRoundtrip() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             textStyleNode(
                 TextNode.text("text1"),
                 TextNode.placeholder(
@@ -863,7 +863,7 @@ public final class TextStyleNodeTest extends TextParentNodeTestCase<TextStyleNod
 
     @Test
     public void testJsonRoundtrip2() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             textStyleNode(
                 TextNode.text("text1"),
                 textStyleNode(
@@ -881,7 +881,7 @@ public final class TextStyleNodeTest extends TextParentNodeTestCase<TextStyleNod
 
     @Test
     public void testJsonRoundtripWithStyleNode() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             textStyleNode(
                 TextNode.text("text1"),
                 TextNode.placeholder(
@@ -902,7 +902,7 @@ public final class TextStyleNodeTest extends TextParentNodeTestCase<TextStyleNod
 
     @Test
     public void testJsonRoundtripWithStyleNode2() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             textStyleNode(
                 TextNode.text("text1"),
                 TextNode.placeholder(
@@ -993,7 +993,7 @@ public final class TextStyleNodeTest extends TextParentNodeTestCase<TextStyleNod
         styleNode.put(TextStylePropertyName.WORD_WRAP, WordWrap.BREAK_WORD);
         styleNode.put(TextStylePropertyName.WRITING_MODE, WritingMode.VERTICAL_LR);
 
-        this.marshallRoundTripTwiceAndCheck(textStyleNode(
+        this.marshallUnmarshallTwiceAndCheck(textStyleNode(
             TextNode.text("text1"),
             TextNode.placeholder(TextPlaceholderName.with("placeholder2")),
             TextNode.style(Lists.of(TextNode.text("text3"))))

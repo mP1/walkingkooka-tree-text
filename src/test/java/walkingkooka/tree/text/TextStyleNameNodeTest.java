@@ -479,7 +479,7 @@ public final class TextStyleNameNodeTest extends TextParentNodeTestCase<TextStyl
 
     @Test
     public void testJsonRoundtrip() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             TextStyleNameNode.with(
                 TextStyleName.with("style1")
             ).setChildren(

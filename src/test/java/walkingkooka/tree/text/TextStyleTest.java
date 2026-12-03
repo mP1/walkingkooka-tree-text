@@ -1585,7 +1585,7 @@ public final class TextStyleTest implements PublicClassTesting<TextStyle>,
             .set(TextStylePropertyName.WORD_WRAP, WordWrap.BREAK_WORD)
             .set(TextStylePropertyName.WRITING_MODE, WritingMode.VERTICAL_LR);
 
-        this.marshallRoundTripTwiceAndCheck(style);
+        this.marshallUnmarshallTwiceAndCheck(style);
     }
 
     @Test

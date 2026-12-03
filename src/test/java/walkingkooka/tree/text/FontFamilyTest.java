@@ -121,8 +121,8 @@ public final class FontFamilyTest implements NameTesting<FontFamily, FontFamily>
 
     @Test
     @Override
-    public void testMarshallRoundtripTwice() {
-        this.marshallRoundTripTwiceAndCheck(this.createObject());
+    public void testMarshallUnmarshallTwice() {
+        this.marshallUnmarshallTwiceAndCheck(this.createObject());
     }
 
     @Override
