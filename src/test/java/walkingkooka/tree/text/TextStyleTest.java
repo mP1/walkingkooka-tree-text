@@ -36,6 +36,7 @@ import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonPropertyName;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.patch.PatchableTesting;
@@ -55,7 +56,7 @@ public final class TextStyleTest implements PublicClassTesting<TextStyle>,
     HasTextTesting,
     HasTextStyleTesting,
     ParseStringTesting<TextStyle>,
-    JsonNodeMarshallerUnmarshallerTesting<TextStyle>,
+    JsonNodeMarshallerUnmarshallerTesting<TextStyle, JsonNodeMarshallUnmarshallContext>,
     PatchableTesting<TextStyle>,
     ThrowableTesting,
     ToStringTesting {
@@ -1608,6 +1609,11 @@ public final class TextStyleTest implements PublicClassTesting<TextStyle>,
     @Override
     public TextStyle createJsonNodeMarshallingValue() {
         return this.createObject();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // HasTextStyle.....................................................................................................

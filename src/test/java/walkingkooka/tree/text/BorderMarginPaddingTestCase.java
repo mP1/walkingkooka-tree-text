@@ -27,6 +27,7 @@ import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 
 import java.util.Map;
@@ -43,7 +44,7 @@ public abstract class BorderMarginPaddingTestCase<T extends BorderMarginPadding>
     HasTextTesting,
     ParseStringTesting<T>,
     TreePrintableTesting,
-    JsonNodeMarshallerUnmarshallerTesting<T>,
+    JsonNodeMarshallerUnmarshallerTesting<T, JsonNodeMarshallUnmarshallContext>,
     CanBeEmptyTesting {
 
     BorderMarginPaddingTestCase() {
@@ -639,6 +640,11 @@ public abstract class BorderMarginPaddingTestCase<T extends BorderMarginPadding>
     @Override
     public final T createJsonNodeMarshallingValue() {
         return this.createObject();
+    }
+
+    @Override
+    public final JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // HashCodeEqualsDefined............................................................................................

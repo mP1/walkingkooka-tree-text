@@ -32,6 +32,7 @@ import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -48,7 +49,7 @@ public abstract class TextStyleTestCase<T extends TextStyle> implements PackageP
     CanBeEmptyTesting,
     HasPropertiesTesting,
     HashCodeEqualsDefinedTesting2<TextStyle>,
-    JsonNodeMarshallerUnmarshallerTesting<TextStyle>,
+    JsonNodeMarshallerUnmarshallerTesting<TextStyle, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting,
     ToStringTesting,
     TreePrintableTesting {
@@ -642,5 +643,10 @@ public abstract class TextStyleTestCase<T extends TextStyle> implements PackageP
     @Override
     public final TextStyle createJsonNodeMarshallingValue() {
         return this.createObject();
+    }
+
+    @Override
+    public final JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 }

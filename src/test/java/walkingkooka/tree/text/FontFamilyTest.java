@@ -22,13 +22,14 @@ import walkingkooka.InvalidCharacterException;
 import walkingkooka.naming.NameTesting;
 import walkingkooka.text.CaseSensitivity;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class FontFamilyTest implements NameTesting<FontFamily, FontFamily>,
-    JsonNodeMarshallerUnmarshallerTesting<FontFamily> {
+    JsonNodeMarshallerUnmarshallerTesting<FontFamily, JsonNodeMarshallUnmarshallContext> {
 
     private final static String TEXT = "Times New Roman";
 
@@ -137,6 +138,11 @@ public final class FontFamilyTest implements NameTesting<FontFamily, FontFamily>
             jsonNode,
             context
         );
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // class............................................................................................................
