@@ -174,7 +174,7 @@ public final class TextPlaceholderNodeTest extends TextLeafNodeTestCase<TextPlac
         );
     }
 
-    // JsonNodeMarshallerTesting2.......................................................................................
+    // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
 
     @Override
     public TextPlaceholderNode unmarshall(final JsonNode from,

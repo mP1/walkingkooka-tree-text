@@ -228,7 +228,7 @@ public final class FlagTest extends TextLeafNodeTestCase<Flag, String>
         );
     }
 
-    // JsonNodeMarshallerTesting2......................................................................................
+    // JsonNodeMarshallerUnmarshallerTesting......................................................................................
 
     @Test
     public void testMarshall() {

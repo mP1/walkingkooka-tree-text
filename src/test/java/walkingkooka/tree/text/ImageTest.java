@@ -159,7 +159,7 @@ public final class ImageTest extends TextLeafNodeTestCase<Image, Url> {
         );
     }
 
-    // JsonNodeMarshallerTesting2......................................................................................
+    // JsonNodeMarshallerUnmarshallerTesting......................................................................................
 
     @Test
     public void testMarshall() {
