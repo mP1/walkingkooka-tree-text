@@ -109,6 +109,11 @@ public abstract class TextNodeNameNameTestCase<N extends Name & Comparable<N>> i
     }
 
     @Override
+    public final Class<N> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public final JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

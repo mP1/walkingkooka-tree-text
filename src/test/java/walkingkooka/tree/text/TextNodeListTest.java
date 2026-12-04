@@ -240,6 +240,11 @@ public class TextNodeListTest implements ListTesting2<TextNodeList, TextNode>,
     }
 
     @Override
+    public Class<TextNodeList> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

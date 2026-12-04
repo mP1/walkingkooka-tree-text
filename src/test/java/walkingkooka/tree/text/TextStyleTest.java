@@ -1612,6 +1612,11 @@ public final class TextStyleTest implements PublicClassTesting<TextStyle>,
     }
 
     @Override
+    public Class<TextStyle> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

@@ -643,6 +643,11 @@ public abstract class BorderMarginPaddingTestCase<T extends BorderMarginPadding>
     }
 
     @Override
+    public Class<T> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public final JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
