@@ -18,10 +18,11 @@
 package walkingkooka.tree.text;
 
 import walkingkooka.reflect.PublicClassTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 
 public abstract class TextStylePropertyValueTestCase2<V> extends TextStylePropertyValueTestCase<V>
-    implements JsonNodeMarshallerUnmarshallerTesting<V>,
+    implements JsonNodeMarshallerUnmarshallerTesting<V, JsonNodeMarshallUnmarshallContext>,
     PublicClassTesting<V> {
 
     TextStylePropertyValueTestCase2() {
@@ -33,5 +34,10 @@ public abstract class TextStylePropertyValueTestCase2<V> extends TextStyleProper
     @Override
     public final V createJsonNodeMarshallingValue() {
         return this.createTextStylePropertyValue();
+    }
+
+    @Override
+    public final JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 }

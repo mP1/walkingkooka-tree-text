@@ -24,12 +24,13 @@ import walkingkooka.naming.NameTesting2;
 import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.text.CaseSensitivity;
 import walkingkooka.text.printer.TreePrintableTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public abstract class TextNodeNameNameTestCase<N extends Name & Comparable<N>> implements NameTesting2<N, N>,
-    JsonNodeMarshallerUnmarshallerTesting<N>,
+    JsonNodeMarshallerUnmarshallerTesting<N, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting,
     TreePrintableTesting {
 
@@ -105,6 +106,11 @@ public abstract class TextNodeNameNameTestCase<N extends Name & Comparable<N>> i
     @Override
     public final N createJsonNodeMarshallingValue() {
         return this.createObject();
+    }
+
+    @Override
+    public final JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // TypeNameTesting...................................................................................................

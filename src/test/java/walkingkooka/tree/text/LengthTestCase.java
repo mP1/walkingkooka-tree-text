@@ -27,6 +27,7 @@ import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.TypeNameTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 
 import java.util.Optional;
@@ -37,7 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public abstract class LengthTestCase<L extends Length<V>, V> implements PublicClassTesting<L>,
     HashCodeEqualsDefinedTesting2<L>,
     IsMethodTesting<L>,
-    JsonNodeMarshallerUnmarshallerTesting<L>,
+    JsonNodeMarshallerUnmarshallerTesting<L, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<L>,
     ToStringTesting,
     TypeNameTesting<L>,
@@ -220,5 +221,12 @@ public abstract class LengthTestCase<L extends Length<V>, V> implements PublicCl
     @Override
     public final String typeNameSuffix() {
         return Length.class.getSimpleName();
+    }
+
+    // json.............................................................................................................
+
+    @Override
+    public final JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 }

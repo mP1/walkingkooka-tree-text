@@ -24,6 +24,7 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.net.HasAbsoluteUrlTesting;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -33,7 +34,7 @@ public class TextNodeListTest implements ListTesting2<TextNodeList, TextNode>,
     PublicClassTesting<TextNodeList>,
     HasAbsoluteUrlTesting,
     ImmutableListTesting<TextNodeList, TextNode>,
-    JsonNodeMarshallerUnmarshallerTesting<TextNodeList> {
+    JsonNodeMarshallerUnmarshallerTesting<TextNodeList, JsonNodeMarshallUnmarshallContext> {
 
     private final static TextNode TEXT_NODE1 = TextNode.text("Hello");
 
@@ -236,6 +237,11 @@ public class TextNodeListTest implements ListTesting2<TextNodeList, TextNode>,
     @Override
     public TextNodeList createJsonNodeMarshallingValue() {
         return this.createList();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // firstOrEmpty.....................................................................................................
