@@ -141,6 +141,11 @@ public final class FontFamilyTest implements NameTesting<FontFamily, FontFamily>
     }
 
     @Override
+    public Class<FontFamily> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

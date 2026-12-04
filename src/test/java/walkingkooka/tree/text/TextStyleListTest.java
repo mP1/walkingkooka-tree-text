@@ -308,6 +308,11 @@ public final class TextStyleListTest implements ImmutableListTesting<TextStyleLi
     }
 
     @Override
+    public Class<TextStyleList> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

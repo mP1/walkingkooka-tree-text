@@ -277,6 +277,11 @@ public final class OpacityTest implements PublicClassTesting<Opacity>,
     }
 
     @Override
+    public Class<Opacity> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

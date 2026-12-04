@@ -229,4 +229,9 @@ public abstract class LengthTestCase<L extends Length<V>, V> implements PublicCl
     public final JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
+
+    @Override
+    public final Class<L> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
 }

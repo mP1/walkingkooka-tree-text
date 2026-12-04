@@ -247,6 +247,11 @@ public abstract class TextNodeTestCase2<N extends TextNode> extends TextNodeTest
     }
 
     @Override
+    public Class<TextNode> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public final JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

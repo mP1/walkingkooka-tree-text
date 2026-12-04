@@ -37,6 +37,11 @@ public abstract class TextStylePropertyValueTestCase2<V> extends TextStyleProper
     }
 
     @Override
+    public final Class<V> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public final JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

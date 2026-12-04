@@ -89,6 +89,11 @@ public final class LengthTest implements PublicClassTesting<Length<?>>,
     }
 
     @Override
+    public Class<Length<?>> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

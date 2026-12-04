@@ -646,6 +646,11 @@ public abstract class TextStyleTestCase<T extends TextStyle> implements PackageP
     }
 
     @Override
+    public Class<TextStyle> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public final JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
