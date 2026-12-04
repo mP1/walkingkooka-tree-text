@@ -27,7 +27,7 @@ import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 
 import java.util.Map;
 import java.util.Optional;
@@ -43,7 +43,7 @@ public abstract class BorderMarginPaddingTestCase<T extends BorderMarginPadding>
     HasTextTesting,
     ParseStringTesting<T>,
     TreePrintableTesting,
-    JsonNodeMarshallerTesting2<T>,
+    JsonNodeMarshallerUnmarshallerTesting<T>,
     CanBeEmptyTesting {
 
     BorderMarginPaddingTestCase() {

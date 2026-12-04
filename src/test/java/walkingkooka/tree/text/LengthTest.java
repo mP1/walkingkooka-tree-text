@@ -22,11 +22,11 @@ import walkingkooka.Cast;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 public final class LengthTest implements PublicClassTesting<Length<?>>,
-    JsonNodeMarshallerTesting2<Length<?>>,
+    JsonNodeMarshallerUnmarshallerTesting<Length<?>>,
     ParseStringTesting<Length<?>> {
 
     @Test

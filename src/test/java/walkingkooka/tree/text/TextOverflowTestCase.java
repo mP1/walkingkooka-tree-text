@@ -23,13 +23,13 @@ import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.reflect.PackagePrivateClassTesting;
 import walkingkooka.reflect.TypeNameTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 public abstract class TextOverflowTestCase<T extends TextOverflow> extends TextStylePropertyValueTestCase<TextOverflow>
     implements HashCodeEqualsDefinedTesting2<TextOverflow>,
     TypeNameTesting<TextOverflow>,
-    JsonNodeMarshallerTesting2<TextOverflow>,
+    JsonNodeMarshallerUnmarshallerTesting<TextOverflow>,
     PackagePrivateClassTesting<TextOverflow> {
 
     TextOverflowTestCase() {

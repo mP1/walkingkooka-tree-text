@@ -27,7 +27,7 @@ import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.HasTextOffsetTesting;
 import walkingkooka.tree.NodeTesting;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 
 import java.util.Map;
 import java.util.Optional;
@@ -38,7 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public abstract class TextNodeTestCase2<N extends TextNode> extends TextNodeTestCase<TextNode>
     implements NodeTesting<TextNode, TextNodeName, TextStylePropertyName<?>, Object>,
-    JsonNodeMarshallerTesting2<TextNode>,
+    JsonNodeMarshallerUnmarshallerTesting<TextNode>,
     HasTextLengthTesting,
     HasTextOffsetTesting,
     StyleableTesting2<N>,
@@ -238,7 +238,7 @@ public abstract class TextNodeTestCase2<N extends TextNode> extends TextNodeTest
         return "Text";
     }
 
-    // JsonNodeMarshallerTesting2.......................................................................................
+    // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
 
     @Override
     public final TextNode createJsonNodeMarshallingValue() {
