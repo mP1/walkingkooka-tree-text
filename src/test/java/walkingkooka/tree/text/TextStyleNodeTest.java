@@ -797,21 +797,25 @@ public final class TextStyleNodeTest extends TextParentNodeTestCase<TextStyleNod
 
     @Test
     public void testMarshallWithStyleNode() {
-        this.marshallAndCheck(textStyleNode()
+        this.marshallAndCheck(
+            (TextStyleNode)
+                textStyleNode()
                 .setAttributes(Maps.of(TextStylePropertyName.BACKGROUND_COLOR, Color.fromRgb(0x123456))),
-            "{\"styles\": {\"backgroundColor\": \"#123456\"}}");
+            "{\"styles\": {\"backgroundColor\": \"#123456\"}}"
+        );
     }
 
     @Test
     public void testMarshallWithStyleNodeAndChildren() {
         this.marshallAndCheck(
-            TextNode.text("text123")
-                .setAttributes(
-                    Maps.of(
-                        TextStylePropertyName.BACKGROUND_COLOR,
-                        Color.fromRgb(0x123456)
-                    )
-                ),
+            (TextStyleNode)
+                TextNode.text("text123")
+                    .setAttributes(
+                        Maps.of(
+                            TextStylePropertyName.BACKGROUND_COLOR,
+                            Color.fromRgb(0x123456)
+                        )
+                    ),
             "{\n" +
                 "  \"styles\": {\n" +
                 "    \"backgroundColor\": \"#123456\"\n" +
@@ -882,45 +886,47 @@ public final class TextStyleNodeTest extends TextParentNodeTestCase<TextStyleNod
     @Test
     public void testJsonRoundtripWithStyleNode() {
         this.marshallUnmarshallTwiceAndCheck(
-            textStyleNode(
-                TextNode.text("text1"),
-                TextNode.placeholder(
-                    TextPlaceholderName.with("placeholder2")
-                ),
+            (TextStyleNode)
                 textStyleNode(
-                    TextNode.text("text3"),
-                    TextNode.text("text4")
+                    TextNode.text("text1"),
+                    TextNode.placeholder(
+                        TextPlaceholderName.with("placeholder2")
+                    ),
+                    textStyleNode(
+                        TextNode.text("text3"),
+                        TextNode.text("text4")
+                    )
+                ).setAttributes(
+                    Maps.of(
+                        TextStylePropertyName.BACKGROUND_COLOR,
+                        Color.fromRgb(0x123456)
+                    )
                 )
-            ).setAttributes(
-                Maps.of(
-                    TextStylePropertyName.BACKGROUND_COLOR,
-                    Color.fromRgb(0x123456)
-                )
-            )
         );
     }
 
     @Test
     public void testJsonRoundtripWithStyleNode2() {
         this.marshallUnmarshallTwiceAndCheck(
-            textStyleNode(
-                TextNode.text("text1"),
-                TextNode.placeholder(
-                    TextPlaceholderName.with("placeholder2")
-                ),
-                TextNode.style(
-                    Lists.of(
-                        TextNode.text("text3")
+            (TextStyleNode)
+                textStyleNode(
+                    TextNode.text("text1"),
+                    TextNode.placeholder(
+                        TextPlaceholderName.with("placeholder2")
+                    ),
+                    TextNode.style(
+                        Lists.of(
+                            TextNode.text("text3")
+                        )
+                    )
+                ).setAttributes(
+                    Maps.of(
+                        TextStylePropertyName.BACKGROUND_COLOR,
+                        Color.fromRgb(0x123456),
+                        TextStylePropertyName.COLOR,
+                        Color.fromRgb(0x789abc)
                     )
                 )
-            ).setAttributes(
-                Maps.of(
-                    TextStylePropertyName.BACKGROUND_COLOR,
-                    Color.fromRgb(0x123456),
-                    TextStylePropertyName.COLOR,
-                    Color.fromRgb(0x789abc)
-                )
-            )
         );
     }
 
@@ -993,11 +999,20 @@ public final class TextStyleNodeTest extends TextParentNodeTestCase<TextStyleNod
         styleNode.put(TextStylePropertyName.WORD_WRAP, WordWrap.BREAK_WORD);
         styleNode.put(TextStylePropertyName.WRITING_MODE, WritingMode.VERTICAL_LR);
 
-        this.marshallUnmarshallTwiceAndCheck(textStyleNode(
-            TextNode.text("text1"),
-            TextNode.placeholder(TextPlaceholderName.with("placeholder2")),
-            TextNode.style(Lists.of(TextNode.text("text3"))))
-            .setAttributes(styleNode));
+        this.marshallUnmarshallTwiceAndCheck(
+            (TextStyleNode)
+                textStyleNode(
+                    TextNode.text("text1"),
+                    TextNode.placeholder(
+                        TextPlaceholderName.with("placeholder2")
+                    ),
+                    TextNode.style(
+                        Lists.of(
+                            TextNode.text("text3")
+                        )
+                    )
+                ).setAttributes(styleNode)
+        );
     }
 
     // TreePrintable....................................................................................................

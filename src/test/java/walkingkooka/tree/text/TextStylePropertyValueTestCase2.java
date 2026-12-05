@@ -18,18 +18,30 @@
 package walkingkooka.tree.text;
 
 import walkingkooka.reflect.PublicClassTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 public abstract class TextStylePropertyValueTestCase2<V> extends TextStylePropertyValueTestCase<V>
-    implements JsonNodeMarshallerUnmarshallerTesting<V, JsonNodeMarshallUnmarshallContext>,
+    implements JsonNodeMarshallerTesting2<JsonNodeMarshaller<V, JsonNodeMarshallContext>, V, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<V>,
+    JsonNodeMarshallerUnmarshallerTesting<V, JsonNodeMarshallUnmarshallContext>,
     PublicClassTesting<V> {
 
     TextStylePropertyValueTestCase2() {
         super();
     }
 
-    // JsonNodeMarshallTesting...........................................................................................
+    // Json.............................................................................................................
+
+    @Override
+    public JsonNodeMarshaller<V, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final V value,
+                final JsonNodeMarshallContext context) -> context.marshall(value);
+    }
 
     @Override
     public final V createJsonNodeMarshallingValue() {

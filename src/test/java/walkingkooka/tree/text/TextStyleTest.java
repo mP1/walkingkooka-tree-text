@@ -36,9 +36,13 @@ import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonPropertyName;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.tree.json.patch.PatchableTesting;
 
 import java.util.List;
@@ -56,6 +60,8 @@ public final class TextStyleTest implements PublicClassTesting<TextStyle>,
     HasTextTesting,
     HasTextStyleTesting,
     ParseStringTesting<TextStyle>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<TextStyle, JsonNodeMarshallContext>, TextStyle, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<TextStyle>,
     JsonNodeMarshallerUnmarshallerTesting<TextStyle, JsonNodeMarshallUnmarshallContext>,
     PatchableTesting<TextStyle>,
     ThrowableTesting,
@@ -1598,6 +1604,12 @@ public final class TextStyleTest implements PublicClassTesting<TextStyle>,
                 this.createPatchContext()
             )
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<TextStyle, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final TextStyle textStyle,
+                final JsonNodeMarshallContext context) -> context.marshall(textStyle);
     }
 
     @Override

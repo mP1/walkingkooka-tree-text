@@ -27,8 +27,12 @@ import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.HasTextOffsetTesting;
 import walkingkooka.tree.NodeTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Map;
 import java.util.Optional;
@@ -39,7 +43,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public abstract class TextNodeTestCase2<N extends TextNode> extends TextNodeTestCase<TextNode>
     implements NodeTesting<TextNode, TextNodeName, TextStylePropertyName<?>, Object>,
-    JsonNodeMarshallerUnmarshallerTesting<TextNode, JsonNodeMarshallUnmarshallContext>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<N, JsonNodeMarshallContext>, N, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<N>,
+    JsonNodeMarshallerUnmarshallerTesting<N, JsonNodeMarshallUnmarshallContext>,
     HasTextLengthTesting,
     HasTextOffsetTesting,
     StyleableTesting2<N>,
@@ -242,13 +248,21 @@ public abstract class TextNodeTestCase2<N extends TextNode> extends TextNodeTest
     // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
 
     @Override
-    public final TextNode createJsonNodeMarshallingValue() {
+    public JsonNodeMarshaller<N, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final N textNode,
+                final JsonNodeMarshallContext context) -> context.marshall(textNode);
+    }
+
+    @Override
+    public final N createJsonNodeMarshallingValue() {
         return this.createTextNode();
     }
 
     @Override
-    public Class<TextNode> jsonNodeMarshallingValueType() {
-        return this.type();
+    public Class<N> jsonNodeMarshallingValueType() {
+        return Cast.to(
+            this.type()
+        );
     }
 
     @Override
