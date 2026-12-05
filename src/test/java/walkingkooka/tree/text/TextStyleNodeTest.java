@@ -850,7 +850,7 @@ public final class TextStyleNodeTest extends TextParentNodeTestCase<TextStyleNod
     }
 
     @Test
-    public void testJsonRoundtrip() {
+    public void testMarshallUnmarshall() {
         this.marshallUnmarshallTwiceAndCheck(
             textStyleNode(
                 TextNode.text("text1"),
@@ -866,7 +866,7 @@ public final class TextStyleNodeTest extends TextParentNodeTestCase<TextStyleNod
     }
 
     @Test
-    public void testJsonRoundtrip2() {
+    public void testMarshallUnmarshall2() {
         this.marshallUnmarshallTwiceAndCheck(
             textStyleNode(
                 TextNode.text("text1"),
@@ -884,7 +884,7 @@ public final class TextStyleNodeTest extends TextParentNodeTestCase<TextStyleNod
     }
 
     @Test
-    public void testJsonRoundtripWithStyleNode() {
+    public void testMarshallUnmarshallWithStyleNode() {
         this.marshallUnmarshallTwiceAndCheck(
             (TextStyleNode)
                 textStyleNode(
@@ -906,7 +906,7 @@ public final class TextStyleNodeTest extends TextParentNodeTestCase<TextStyleNod
     }
 
     @Test
-    public void testJsonRoundtripWithStyleNode2() {
+    public void testMarshallUnmarshallWithStyleNode2() {
         this.marshallUnmarshallTwiceAndCheck(
             (TextStyleNode)
                 textStyleNode(
@@ -931,7 +931,7 @@ public final class TextStyleNodeTest extends TextParentNodeTestCase<TextStyleNod
     }
 
     @Test
-    public void testJsonRoundtripWithStyleNode3() {
+    public void testMarshallUnmarshallWithStyleNode3() {
         final Map<TextStylePropertyName<?>, Object> styleNode = Maps.ordered();
         styleNode.put(TextStylePropertyName.BACKGROUND_COLOR, Color.fromRgb(0x123456));
         styleNode.put(TextStylePropertyName.BORDER_COLLAPSE, BorderCollapse.SEPARATE);

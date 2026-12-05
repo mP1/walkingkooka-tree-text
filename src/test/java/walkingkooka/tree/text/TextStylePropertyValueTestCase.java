@@ -46,7 +46,7 @@ public abstract class TextStylePropertyValueTestCase<V> implements ClassTesting2
     }
 
     @Test
-    public final void testTextStylePropertyJsonRoundtrip() {
+    public final void testMarshallUnmarshallTextStyleProperty() {
         final TextNode properties = TextNode.style(TextStyleNode.NO_CHILDREN)
             .setAttributes(
                 Maps.of(
