@@ -1556,7 +1556,7 @@ public final class TextStyleTest implements PublicClassTesting<TextStyle>,
     // json.............................................................................................................
 
     @Test
-    public void testJsonRoundtripAllPropertyTypes() {
+    public void testMarshallUnmarshallAllPropertyTypes() {
         final TextStyle style = TextStyle.EMPTY
             .set(TextStylePropertyName.BACKGROUND_COLOR, Color.parse("#123456"))
             .set(TextStylePropertyName.BORDER_BOTTOM_COLOR, Color.parse("#222222"))

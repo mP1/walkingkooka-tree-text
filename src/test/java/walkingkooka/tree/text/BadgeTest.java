@@ -557,14 +557,14 @@ public final class BadgeTest extends TextParentNodeTestCase<Badge> {
     }
 
     @Test
-    public void testJsonRoundtripNoChildren() {
+    public void testMarshallUnmarshallNoChildren() {
         this.marshallUnmarshallTwiceAndCheck(
             Badge.with(BADGE_TEXT)
         );
     }
 
     @Test
-    public void testJsonRoundtripWithChildren() {
+    public void testMarshallUnmarshallWithChildren() {
         this.marshallUnmarshallTwiceAndCheck(
             Badge.with(BADGE_TEXT)
                 .setChildren(

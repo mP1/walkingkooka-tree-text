@@ -37,7 +37,7 @@ public abstract class TextStylePropertyValueHandlerTestCase2<P extends TextStyle
     public abstract void testCheckValueWithIncompatibleTypeFails();
 
     @Test
-    public final void testMarshallUnmarshallJsonRoundtrip() {
+    public final void testMarshallUnmarshall() {
         final T value = this.propertyValue();
         final P handler = this.handler();
 

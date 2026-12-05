@@ -478,7 +478,7 @@ public final class TextStyleNameNodeTest extends TextParentNodeTestCase<TextStyl
     }
 
     @Test
-    public void testJsonRoundtrip() {
+    public void testMarshallUnmarshall() {
         this.marshallUnmarshallTwiceAndCheck(
             TextStyleNameNode.with(
                 TextStyleName.with("style1")

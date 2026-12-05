@@ -191,31 +191,31 @@ public final class TextOverflowTest implements PublicClassTesting<TextOverflow>,
     }
 
     @Test
-    public void testJsonClipRoundtrip() {
+    public void testMarshallUnmarshallClip() {
         this.marshallUnmarshallTwiceAndCheck(TextOverflow.CLIP);
     }
 
     @Test
-    public void testJsonEllipsisRoundtrip() {
+    public void testMarshallUnmarshallEllipsis() {
         this.marshallUnmarshallTwiceAndCheck(TextOverflow.ELLIPSIS);
     }
 
     @Test
-    public void testJsonStringRoundtrip() {
+    public void testMarshallUnmarshallString() {
         this.marshallUnmarshallTwiceAndCheck(
             TextOverflow.string("abc123")
         );
     }
 
     @Test
-    public void testJsonStringRoundtrip2() {
+    public void testMarshallUnmarshallString2() {
         this.marshallUnmarshallTwiceAndCheck(
             TextOverflow.string("CLIP")
         );
     }
 
     @Test
-    public void testJsonStringRoundtrip3() {
+    public void testMarshallUnmarshallString3() {
         this.marshallUnmarshallTwiceAndCheck(
             TextOverflow.string("ELLIPSIS")
         );
