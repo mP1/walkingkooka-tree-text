@@ -23,11 +23,13 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.AbstractList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * An immutable list of {@link TextNode}. This exists primarily to support marshalling/unmarshalling JSON which does
@@ -48,7 +50,8 @@ import java.util.List;
  * </pre>
  */
 public final class TextNodeList extends AbstractList<TextNode>
-    implements ImmutableListDefaults<TextNodeList, TextNode> {
+    implements ImmutableListDefaults<TextNodeList, TextNode>,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     public static TextNodeList EMPTY = new TextNodeList(Lists.empty());
 
@@ -118,7 +121,10 @@ public final class TextNodeList extends AbstractList<TextNode>
         );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return context.marshallCollectionWithType(this);
     }
 
