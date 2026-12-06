@@ -32,6 +32,7 @@ import walkingkooka.text.cursor.parser.Parsers;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.math.MathContext;
@@ -43,7 +44,8 @@ import java.util.Objects;
 public final class FontWeight implements Comparable<FontWeight>,
     HasValue<Integer>,
     HasText,
-    HasTextStyleCaseSensitivity {
+    HasTextStyleCaseSensitivity,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     private final static int NORMAL_VALUE = 400;
     private final static int BOLD_VALUE = 700;
@@ -158,7 +160,10 @@ public final class FontWeight implements Comparable<FontWeight>,
         throw new IllegalArgumentException("Unknown font weight " + CharSequences.quote(value));
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return this.isNormal() ?
             NORMAL_JSON :
             this.isBold() ?
