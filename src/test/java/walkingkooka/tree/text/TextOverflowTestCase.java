@@ -62,7 +62,7 @@ public abstract class TextOverflowTestCase<T extends TextOverflow> extends TextS
     }
 
     @Override
-    public TextOverflow unmarshall(final JsonNode from,
+    public final TextOverflow unmarshall(final JsonNode from,
                                    final JsonNodeUnmarshallContext context) {
         return TextOverflow.unmarshall(from, context);
     }
