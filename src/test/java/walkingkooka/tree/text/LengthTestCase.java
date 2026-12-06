@@ -29,8 +29,7 @@ import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
@@ -42,7 +41,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public abstract class LengthTestCase<L extends Length<V>, V> implements PublicClassTesting<L>,
     HashCodeEqualsDefinedTesting2<L>,
     IsMethodTesting<L>,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<L, JsonNodeMarshallContext>, L, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<L, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<L>,
     JsonNodeMarshallerUnmarshallerTesting<L, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<L>,
@@ -232,9 +231,8 @@ public abstract class LengthTestCase<L extends Length<V>, V> implements PublicCl
     // json.............................................................................................................
 
     @Override
-    public JsonNodeMarshaller<L, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final L length,
-                final JsonNodeMarshallContext context) -> context.marshall(length);
+    public L createJsonMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override
