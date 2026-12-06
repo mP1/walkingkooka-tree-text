@@ -25,13 +25,17 @@ import walkingkooka.predicate.character.CharPredicate;
 import walkingkooka.predicate.character.CharPredicates;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
+
+import java.util.Objects;
 
 /**
  * Base class of all {@link Name names} in this package.
  */
 abstract class TextNodeNameName<N extends TextNodeNameName<N> & Comparable<N>> implements Name,
     Comparable<N>,
-    HasTextStyleCaseSensitivity {
+    HasTextStyleCaseSensitivity,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     /**
      * Verifies that the given name has valid characters and a valid length.
@@ -118,9 +122,12 @@ abstract class TextNodeNameName<N extends TextNodeNameName<N> & Comparable<N>> i
             );
     }
 
-    // JsonNodeContext..................................................................................................
+    // JsonNodeMarshallable.............................................................................................
 
-    final JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public final JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return JsonNode.string(this.name);
     }
 }
