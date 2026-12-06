@@ -30,6 +30,7 @@ import walkingkooka.text.cursor.parser.ParserContexts;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.math.MathContext;
@@ -43,7 +44,8 @@ import java.util.function.Function;
 public abstract class Length<V> implements HasText,
     CanBeEmpty,
     HasValue<Double>,
-    HasTextStyleCaseSensitivity {
+    HasTextStyleCaseSensitivity,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     /**
      * Parses text that contains a support measurement mostly a number and unit.
@@ -305,7 +307,10 @@ public abstract class Length<V> implements HasText,
         );
     }
 
-    final JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public final JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return JsonNode.string(this.toString());
     }
 
