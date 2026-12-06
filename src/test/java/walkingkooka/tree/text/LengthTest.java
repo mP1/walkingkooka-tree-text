@@ -21,17 +21,17 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.Cast;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.test.ParseStringTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 public final class LengthTest implements PublicClassTesting<Length<?>>,
     JsonNodeMarshallableTesting2<Length<?>, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<Length<?>>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<Length<?>, JsonNodeUnmarshallContext>, Length<?>, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<Length<?>, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<Length<?>> {
 
@@ -88,9 +88,8 @@ public final class LengthTest implements PublicClassTesting<Length<?>>,
     }
 
     @Override
-    public Length<?> unmarshall(final JsonNode from,
-                                final JsonNodeUnmarshallContext context) {
-        return Length.unmarshall(from, context);
+    public JsonNodeUnmarshaller<Length<?>, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return Length::unmarshall;
     }
 
     @Override

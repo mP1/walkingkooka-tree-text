@@ -18,8 +18,8 @@
 package walkingkooka.tree.text;
 
 import org.junit.jupiter.api.Test;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import java.util.Optional;
@@ -153,11 +153,10 @@ public final class NormalLengthTest extends LengthTestCase<NormalLength, Void> {
         return NormalLength.parseNormal(text);
     }
 
-    // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
+    // Json.............................................................................................................
 
     @Override
-    public NormalLength unmarshall(final JsonNode from,
-                                   final JsonNodeUnmarshallContext context) {
-        return Length.unmarshallNormal(from);
+    public JsonNodeUnmarshaller<NormalLength, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return Length::unmarshallNormal;
     }
 }

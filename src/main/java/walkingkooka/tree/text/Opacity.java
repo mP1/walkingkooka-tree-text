@@ -167,11 +167,14 @@ public final class Opacity implements Comparable<Opacity>,
     /**
      * Factory that creates a {@link Opacity} from the given node.
      */
-    static Opacity unmarshall(final JsonNode node,
+    static Opacity unmarshall(final JsonNode jsonNode,
                               final JsonNodeUnmarshallContext context) {
-        return node.isString() ?
-            unmarshallString(node.stringOrFail(), node) :
-            with(node.numberOrFail().doubleValue());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return jsonNode.isString() ?
+            unmarshallString(jsonNode.stringOrFail(), jsonNode) :
+            with(jsonNode.numberOrFail().doubleValue());
     }
 
     private static Opacity unmarshallString(final String value,

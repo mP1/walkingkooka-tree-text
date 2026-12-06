@@ -241,12 +241,15 @@ public final class TextStyleNode extends TextParentNode {
     /**
      * Accepts a json string which holds {@link TextStyleNode}.
      */
-    static TextStyleNode unmarshallTextStyleNode(final JsonNode node,
+    static TextStyleNode unmarshallTextStyleNode(final JsonNode jsonNode,
                                                  final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         TextStyle textStyle = TextStyle.EMPTY;
         List<TextNode> children = NO_CHILDREN;
 
-        for (JsonNode child : node.children()) {
+        for (JsonNode child : jsonNode.children()) {
             switch (child.name().value()) {
                 case STYLES:
                     textStyle = textStyle.setValues(

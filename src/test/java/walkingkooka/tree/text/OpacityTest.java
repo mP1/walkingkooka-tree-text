@@ -34,6 +34,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Set;
@@ -47,7 +48,7 @@ public final class OpacityTest implements PublicClassTesting<Opacity>,
     HasTextTesting,
     ParseStringTesting<Opacity>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<Opacity, JsonNodeMarshallContext>, Opacity, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<Opacity>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<Opacity, JsonNodeUnmarshallContext>, Opacity, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<Opacity, JsonNodeMarshallUnmarshallContext>,
     ToStringTesting,
     HasValueTesting,
@@ -278,9 +279,8 @@ public final class OpacityTest implements PublicClassTesting<Opacity>,
     }
 
     @Override
-    public Opacity unmarshall(final JsonNode jsonNode,
-                              final JsonNodeUnmarshallContext context) {
-        return Opacity.unmarshall(jsonNode, context);
+    public JsonNodeUnmarshaller<Opacity, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return Opacity::unmarshall;
     }
 
     @Override

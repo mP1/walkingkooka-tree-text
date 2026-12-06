@@ -87,9 +87,14 @@ public final class FontFamily implements Name,
     /**
      * Factory that creates a {@link FontFamily} from a {@link JsonNode}.
      */
-    static FontFamily unmarshall(final JsonNode node,
+    static FontFamily unmarshall(final JsonNode jsonNode,
                                  final JsonNodeUnmarshallContext context) {
-        return with(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return with(
+            jsonNode.stringOrFail()
+        );
     }
 
     @Override

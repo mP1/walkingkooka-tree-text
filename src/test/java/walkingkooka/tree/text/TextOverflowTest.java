@@ -22,13 +22,13 @@ import walkingkooka.collect.set.Sets;
 import walkingkooka.reflect.ConstantsTesting;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.test.ParseStringTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Set;
@@ -36,7 +36,7 @@ import java.util.Set;
 public final class TextOverflowTest implements PublicClassTesting<TextOverflow>,
     ConstantsTesting<TextOverflow>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<TextOverflow, JsonNodeMarshallContext>, TextOverflow, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<TextOverflow>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<TextOverflow, JsonNodeUnmarshallContext>, TextOverflow, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<TextOverflow, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<TextOverflow> {
 
@@ -170,9 +170,8 @@ public final class TextOverflowTest implements PublicClassTesting<TextOverflow>,
     }
 
     @Override
-    public TextOverflow unmarshall(final JsonNode from,
-                                   final JsonNodeUnmarshallContext context) {
-        return TextOverflow.unmarshall(from, context);
+    public JsonNodeUnmarshaller<TextOverflow, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return TextOverflow::unmarshall;
     }
 
     @Override

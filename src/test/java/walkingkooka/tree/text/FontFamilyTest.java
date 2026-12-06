@@ -27,13 +27,14 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class FontFamilyTest implements NameTesting<FontFamily, FontFamily>,
     JsonNodeMarshallableTesting2<FontFamily, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<FontFamily>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<FontFamily, JsonNodeUnmarshallContext>, FontFamily, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<FontFamily, JsonNodeMarshallUnmarshallContext> {
 
     private final static String TEXT = "Times New Roman";
@@ -142,12 +143,8 @@ public final class FontFamilyTest implements NameTesting<FontFamily, FontFamily>
     }
 
     @Override
-    public FontFamily unmarshall(final JsonNode jsonNode,
-                                 final JsonNodeUnmarshallContext context) {
-        return FontFamily.unmarshall(
-            jsonNode,
-            context
-        );
+    public JsonNodeUnmarshaller<FontFamily, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return FontFamily::unmarshall;
     }
 
     @Override

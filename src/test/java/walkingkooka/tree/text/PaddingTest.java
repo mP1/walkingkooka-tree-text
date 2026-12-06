@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.collect.map.Maps;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.Optional;
 
@@ -650,12 +651,8 @@ public final class PaddingTest extends BorderMarginPaddingTestCase<Padding> {
     }
 
     @Override
-    public Padding unmarshall(final JsonNode json,
-                              final JsonNodeUnmarshallContext context) {
-        return BorderMarginPadding.unmarshallPadding(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<Padding, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return BorderMarginPadding::unmarshallPadding;
     }
 
     // class............................................................................................................

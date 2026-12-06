@@ -36,6 +36,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.List;
@@ -52,7 +53,7 @@ public abstract class TextStyleTestCase<T extends TextStyle> implements PackageP
     HasPropertiesTesting,
     HashCodeEqualsDefinedTesting2<T>,
     JsonNodeMarshallableTesting2<T, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<TextStyle>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<TextStyle, JsonNodeUnmarshallContext>, TextStyle, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<TextStyle, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting,
     ToStringTesting,
@@ -641,12 +642,8 @@ public abstract class TextStyleTestCase<T extends TextStyle> implements PackageP
     }
 
     @Override
-    public final TextStyle unmarshall(final JsonNode from,
-                                      final JsonNodeUnmarshallContext context) {
-        return TextStyle.unmarshall(
-            from,
-            context
-        );
+    public JsonNodeUnmarshaller<TextStyle, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return TextStyle::unmarshall;
     }
 
     @Override

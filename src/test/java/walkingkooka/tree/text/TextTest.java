@@ -22,6 +22,7 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.color.Color;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertNotSame;
@@ -389,9 +390,8 @@ public final class TextTest extends TextLeafNodeTestCase<Text, String> {
     }
 
     @Override
-    public Text unmarshall(final JsonNode from,
-                           final JsonNodeUnmarshallContext context) {
-        return Text.unmarshallText(from, context);
+    public JsonNodeUnmarshaller<Text, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return Text::unmarshallText;
     }
 
     // canBeEmpty.......................................................................................................

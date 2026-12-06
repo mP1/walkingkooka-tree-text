@@ -36,6 +36,7 @@ import walkingkooka.text.TextContextTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.lang.reflect.Field;
 import java.util.Arrays;
@@ -1467,9 +1468,8 @@ public final class TextStylePropertyNameTest extends TextNodeNameNameTestCase<Te
     }
 
     @Override
-    public TextStylePropertyName<?> unmarshall(final JsonNode jsonNode,
-                                               final JsonNodeUnmarshallContext context) {
-        return TextStylePropertyName.unmarshall(jsonNode, context);
+    public JsonNodeUnmarshaller<TextStylePropertyName<?>, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return TextStylePropertyName::unmarshall;
     }
 
     @Override

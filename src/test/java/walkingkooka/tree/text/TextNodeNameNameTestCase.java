@@ -29,13 +29,15 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public abstract class TextNodeNameNameTestCase<N extends Name & Comparable<N> & JsonNodeMarshallable<JsonNodeMarshallContext>> implements NameTesting2<N, N>,
     JsonNodeMarshallableTesting2<N, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<N>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<N, JsonNodeUnmarshallContext>, N, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<N, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting,
     TreePrintableTesting {

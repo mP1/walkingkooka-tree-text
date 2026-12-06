@@ -228,12 +228,15 @@ public final class TextStyleNameNode extends TextParentNode {
     /**
      * Accepts a json string which holds {@link TextStyleNameNode}.
      */
-    static TextStyleNameNode unmarshallTextStyleNameNode(final JsonNode node,
+    static TextStyleNameNode unmarshallTextStyleNameNode(final JsonNode jsonNode,
                                                          final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+        
         TextStyleName styleName = null;
         List<TextNode> children = NO_CHILDREN;
 
-        for (JsonNode child : node.children()) {
+        for (JsonNode child : jsonNode.children()) {
             switch (child.name().value()) {
                 case STYLE_NAME:
                     styleName = context.unmarshall(child, TextStyleName.class);
@@ -247,7 +250,7 @@ public final class TextStyleNameNode extends TextParentNode {
         }
 
         if (null == styleName) {
-            JsonNodeUnmarshallContext.missingProperty(STYLE_NAME_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(STYLE_NAME_PROPERTY, jsonNode);
         }
 
         return TextStyleNameNode.with(styleName)

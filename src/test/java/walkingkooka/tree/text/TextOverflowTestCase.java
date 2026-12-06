@@ -28,13 +28,14 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 public abstract class TextOverflowTestCase<T extends TextOverflow> extends TextStylePropertyValueTestCase<TextOverflow>
     implements HashCodeEqualsDefinedTesting2<TextOverflow>,
     TypeNameTesting<TextOverflow>,
     JsonNodeMarshallableTesting2<TextOverflow, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<TextOverflow>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<TextOverflow, JsonNodeUnmarshallContext>, TextOverflow, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<TextOverflow, JsonNodeMarshallUnmarshallContext>,
     PackagePrivateClassTesting<TextOverflow> {
 
@@ -62,9 +63,8 @@ public abstract class TextOverflowTestCase<T extends TextOverflow> extends TextS
     }
 
     @Override
-    public final TextOverflow unmarshall(final JsonNode from,
-                                   final JsonNodeUnmarshallContext context) {
-        return TextOverflow.unmarshall(from, context);
+    public JsonNodeUnmarshaller<TextOverflow, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return TextOverflow::unmarshall;
     }
 
     @Override
