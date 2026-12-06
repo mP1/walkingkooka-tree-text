@@ -25,6 +25,7 @@ import walkingkooka.text.HasText;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Optional;
@@ -34,7 +35,8 @@ import java.util.Optional;
  */
 public abstract class TextOverflow implements HasValue<Optional<String>>,
     HasText,
-    HasTextStyleCaseSensitivity {
+    HasTextStyleCaseSensitivity,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     final static String CLIP_TEXT = "CLIP";
 
@@ -219,8 +221,6 @@ public abstract class TextOverflow implements HasValue<Optional<String>>,
             node.stringOrFail()
         );
     }
-
-    abstract JsonNode marshall(final JsonNodeMarshallContext context);
 
     static {
         JsonNodeContext.register(

@@ -21,6 +21,7 @@ import walkingkooka.Cast;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 
+import java.util.Objects;
 import java.util.Optional;
 
 final class TextOverflowNonString extends TextOverflow {
@@ -100,10 +101,12 @@ final class TextOverflowNonString extends TextOverflow {
 
     final String value;
 
-    // JsonNodeContext..................................................................................................
+    // JsonNodeMarshallable.............................................................................................
 
     @Override
-    JsonNode marshall(final JsonNodeMarshallContext context) {
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return this.jsonNode;
     }
 
