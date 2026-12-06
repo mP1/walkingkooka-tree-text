@@ -26,8 +26,7 @@ import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
@@ -40,7 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class TextStyleListTest implements ImmutableListTesting<TextStyleList, TextStyle>,
     HasTextStyleTesting,
     HasCsvStringListTsvStringListTesting2<TextStyleList>,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<TextStyleList, JsonNodeMarshallContext>, TextStyleList, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<TextStyleList, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<TextStyleList>,
     JsonNodeMarshallerUnmarshallerTesting<TextStyleList, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting {
@@ -300,9 +299,8 @@ public final class TextStyleListTest implements ImmutableListTesting<TextStyleLi
     }
 
     @Override
-    public JsonNodeMarshaller<TextStyleList, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final TextStyleList textStyleList,
-                final JsonNodeMarshallContext context) -> context.marshall(textStyleList);
+    public TextStyleList createJsonMarshallable() {
+        return this.createList();
     }
 
     @Override

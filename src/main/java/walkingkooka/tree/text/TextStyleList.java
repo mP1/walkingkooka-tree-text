@@ -25,6 +25,7 @@ import walkingkooka.collect.list.StringLikeList;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.AbstractList;
@@ -38,7 +39,8 @@ import java.util.stream.Collectors;
  */
 public final class TextStyleList extends AbstractList<TextStyle>
     implements ImmutableListDefaults<TextStyleList, TextStyle>,
-    HasCsvStringListTsvStringList {
+    HasCsvStringListTsvStringList,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     public static TextStyleList fromStringLikeList(final StringLikeList stringLikeList) {
         Objects.requireNonNull(stringLikeList, "stringLikeList");
@@ -132,7 +134,10 @@ public final class TextStyleList extends AbstractList<TextStyle>
         );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return context.marshall(this.csvStringList());
     }
 
