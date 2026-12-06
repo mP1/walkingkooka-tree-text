@@ -23,6 +23,7 @@ import walkingkooka.text.HasText;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Objects;
@@ -33,7 +34,8 @@ import java.util.stream.IntStream;
  */
 public final class FontSize implements Comparable<FontSize>,
     HasValue<Integer>,
-    HasText {
+    HasText,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     private final static int CONSTANT_COUNT = 40;
 
@@ -92,7 +94,10 @@ public final class FontSize implements Comparable<FontSize>,
         return with(node.numberOrFail().intValue());
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return JsonNode.number(this.value);
     }
 
