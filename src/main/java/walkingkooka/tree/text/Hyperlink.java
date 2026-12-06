@@ -328,7 +328,9 @@ public final class Hyperlink extends TextParentNode {
     }
 
     @Override
-    JsonNode marshall(final JsonNodeMarshallContext context) {
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         JsonObject json = JsonNode.object()
             .set(
                 URL_PROPERTY,

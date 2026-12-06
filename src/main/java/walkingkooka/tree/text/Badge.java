@@ -336,7 +336,9 @@ public final class Badge extends TextParentNode {
     }
 
     @Override
-    JsonNode marshall(final JsonNodeMarshallContext context) {
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         JsonObject json = JsonNode.object()
             .set(
                 BADGE_TEXT_PROPERTY,

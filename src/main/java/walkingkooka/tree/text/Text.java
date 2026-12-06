@@ -160,7 +160,9 @@ public final class Text extends TextLeafNode<String> implements HasText {
     }
 
     @Override
-    JsonNode marshall(final JsonNodeMarshallContext context) {
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return JsonNode.string(this.value);
     }
 

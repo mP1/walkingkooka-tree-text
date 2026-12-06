@@ -29,8 +29,7 @@ import walkingkooka.tree.HasTextOffsetTesting;
 import walkingkooka.tree.NodeTesting;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
@@ -43,7 +42,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public abstract class TextNodeTestCase2<N extends TextNode> extends TextNodeTestCase<TextNode>
     implements NodeTesting<TextNode, TextNodeName, TextStylePropertyName<?>, Object>,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<N, JsonNodeMarshallContext>, N, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<N, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<N>,
     JsonNodeMarshallerUnmarshallerTesting<N, JsonNodeMarshallUnmarshallContext>,
     HasTextLengthTesting,
@@ -248,9 +247,8 @@ public abstract class TextNodeTestCase2<N extends TextNode> extends TextNodeTest
     // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
 
     @Override
-    public JsonNodeMarshaller<N, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final N textNode,
-                final JsonNodeMarshallContext context) -> context.marshall(textNode);
+    public N createJsonMarshallable() {
+        return this.createTextNode();
     }
 
     @Override
