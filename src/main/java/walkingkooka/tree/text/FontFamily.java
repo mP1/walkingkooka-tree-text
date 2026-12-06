@@ -26,13 +26,17 @@ import walkingkooka.text.CaseSensitivity;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+
+import java.util.Objects;
 
 /**
  * A font family name, which are also case insensitive when compared.
  */
 public final class FontFamily implements Name,
-    Comparable<FontFamily> {
+    Comparable<FontFamily>,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     /**
      * A {@link FontFamily} may include any printable ascii characters and must be between {@link #MIN_LENGTH} and
@@ -88,7 +92,10 @@ public final class FontFamily implements Name,
         return with(node.stringOrFail());
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return JsonNode.string(this.name);
     }
 
