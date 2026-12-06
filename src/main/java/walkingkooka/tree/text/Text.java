@@ -154,9 +154,14 @@ public final class Text extends TextLeafNode<String> implements HasText {
     /**
      * Accepts a json string which holds text.
      */
-    static Text unmarshallText(final JsonNode node,
+    static Text unmarshallText(final JsonNode jsonNode,
                                final JsonNodeUnmarshallContext context) {
-        return Text.with(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return Text.with(
+            jsonNode.stringOrFail()
+        );
     }
 
     @Override

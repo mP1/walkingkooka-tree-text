@@ -23,12 +23,12 @@ import walkingkooka.collect.list.HasCsvStringListTsvStringListTesting2;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.reflect.ThrowableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Arrays;
@@ -40,7 +40,7 @@ public final class TextStyleListTest implements ImmutableListTesting<TextStyleLi
     HasTextStyleTesting,
     HasCsvStringListTsvStringListTesting2<TextStyleList>,
     JsonNodeMarshallableTesting2<TextStyleList, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<TextStyleList>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<TextStyleList, JsonNodeUnmarshallContext>, TextStyleList, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<TextStyleList, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting {
 
@@ -304,12 +304,8 @@ public final class TextStyleListTest implements ImmutableListTesting<TextStyleLi
     }
 
     @Override
-    public TextStyleList unmarshall(final JsonNode jsonNode,
-                                    final JsonNodeUnmarshallContext context) {
-        return TextStyleList.unmarshall(
-            jsonNode,
-            context
-        );
+    public JsonNodeUnmarshaller<TextStyleList, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return TextStyleList::unmarshall;
     }
 
     @Override

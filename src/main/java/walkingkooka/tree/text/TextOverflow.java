@@ -28,6 +28,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
+import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -215,10 +216,13 @@ public abstract class TextOverflow implements HasValue<Optional<String>>,
     /**
      * Factory that creates a {@link TextOverflow} from the given node.
      */
-    static TextOverflow unmarshall(final JsonNode node,
+    static TextOverflow unmarshall(final JsonNode jsonNode,
                                    final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+        
         return parse(
-            node.stringOrFail()
+            jsonNode.stringOrFail()
         );
     }
 

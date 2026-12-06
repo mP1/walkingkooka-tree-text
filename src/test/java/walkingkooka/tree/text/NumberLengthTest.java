@@ -18,8 +18,8 @@
 package walkingkooka.tree.text;
 
 import org.junit.jupiter.api.Test;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import java.util.Optional;
@@ -200,9 +200,8 @@ public final class NumberLengthTest extends LengthTestCase<NumberLength, Double>
     // json.............................................................................................................
 
     @Override
-    public NumberLength unmarshall(final JsonNode from,
-                                   final JsonNodeUnmarshallContext context) {
-        return Length.unmarshallNumber(from);
+    public JsonNodeUnmarshaller<NumberLength, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return Length::unmarshallNumber;
     }
 
     // toString.........................................................................................................

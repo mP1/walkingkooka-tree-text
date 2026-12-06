@@ -1122,10 +1122,13 @@ public final class TextStylePropertyName<T> extends TextNodeNameName<TextStylePr
         );
     }
 
-    static TextStylePropertyName<?> unmarshall(final JsonNode node,
+    static TextStylePropertyName<?> unmarshall(final JsonNode jsonNode,
                                                final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         return unmarshall(
-            node.stringOrFail()
+            jsonNode.stringOrFail()
         );
     }
 

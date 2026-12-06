@@ -22,6 +22,7 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.net.Url;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -179,9 +180,8 @@ public final class ImageTest extends TextLeafNodeTestCase<Image, Url> {
     }
 
     @Override
-    public Image unmarshall(final JsonNode from,
-                            final JsonNodeUnmarshallContext context) {
-        return Image.unmarshallImage(from, context);
+    public JsonNodeUnmarshaller<Image, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return Image::unmarshallImage;
     }
 
     // canBeEmpty.......................................................................................................

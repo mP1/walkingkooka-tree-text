@@ -23,8 +23,8 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.map.Maps;
 import walkingkooka.color.Color;
 import walkingkooka.net.Url;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import java.util.List;
@@ -688,12 +688,8 @@ public final class HyperlinkTest extends TextParentNodeTestCase<Hyperlink> {
     }
 
     @Override
-    public Hyperlink unmarshall(final JsonNode from,
-                                final JsonNodeUnmarshallContext context) {
-        return Hyperlink.unmarshallHyperLink(
-            from,
-            context
-        );
+    public JsonNodeUnmarshaller<Hyperlink, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return Hyperlink::unmarshallHyperLink;
     }
 
     // TypeNaming.......................................................................................................

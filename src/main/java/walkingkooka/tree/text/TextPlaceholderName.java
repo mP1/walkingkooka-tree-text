@@ -21,6 +21,8 @@ import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
+import java.util.Objects;
+
 /**
  * The name of a placeholder.
  */
@@ -38,9 +40,14 @@ public final class TextPlaceholderName extends TextNodeNameName<TextPlaceholderN
 
     // JsonNodeContext...................................................................................................
 
-    static TextPlaceholderName unmarshall(final JsonNode from,
+    static TextPlaceholderName unmarshall(final JsonNode jsonNode,
                                           final JsonNodeUnmarshallContext context) {
-        return with(from.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+        
+        return with(
+            jsonNode.stringOrFail()
+        );
     }
 
     static {

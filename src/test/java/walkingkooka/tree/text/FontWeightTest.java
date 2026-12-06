@@ -26,6 +26,7 @@ import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.Set;
 
@@ -334,12 +335,8 @@ public final class FontWeightTest extends TextStylePropertyValueTestCase2<FontWe
     }
 
     @Override
-    public FontWeight unmarshall(final JsonNode jsonNode,
-                                 final JsonNodeUnmarshallContext context) {
-        return FontWeight.unmarshall(
-            jsonNode,
-            context
-        );
+    public JsonNodeUnmarshaller<FontWeight, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return FontWeight::unmarshall;
     }
 
     // Object...........................................................................................................

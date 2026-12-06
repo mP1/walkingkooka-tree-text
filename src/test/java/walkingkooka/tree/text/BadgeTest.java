@@ -23,8 +23,8 @@ import walkingkooka.Cast;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.map.Maps;
 import walkingkooka.color.Color;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import java.util.List;
@@ -582,12 +582,8 @@ public final class BadgeTest extends TextParentNodeTestCase<Badge> {
     }
 
     @Override
-    public Badge unmarshall(final JsonNode json,
-                            final JsonNodeUnmarshallContext context) {
-        return Badge.unmarshallBadge(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<Badge, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return Badge::unmarshallBadge;
     }
 
     // TypeNaming.......................................................................................................

@@ -41,6 +41,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.tree.json.patch.PatchableTesting;
 
@@ -60,7 +61,7 @@ public final class TextStyleTest implements PublicClassTesting<TextStyle>,
     HasTextStyleTesting,
     ParseStringTesting<TextStyle>,
     JsonNodeMarshallableTesting2<TextStyle, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<TextStyle>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<TextStyle, JsonNodeUnmarshallContext>, TextStyle, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<TextStyle, JsonNodeMarshallUnmarshallContext>,
     PatchableTesting<TextStyle>,
     ThrowableTesting,
@@ -1611,9 +1612,8 @@ public final class TextStyleTest implements PublicClassTesting<TextStyle>,
     }
 
     @Override
-    public TextStyle unmarshall(final JsonNode from,
-                                final JsonNodeUnmarshallContext context) {
-        return TextStyle.unmarshall(from, context);
+    public JsonNodeUnmarshaller<TextStyle, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return TextStyle::unmarshall;
     }
 
     @Override

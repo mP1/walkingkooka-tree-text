@@ -22,6 +22,7 @@ import walkingkooka.collect.map.Maps;
 import walkingkooka.color.Color;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.Map;
 import java.util.Optional;
@@ -812,12 +813,8 @@ public final class BorderTest extends BorderMarginPaddingTestCase<Border> {
     }
 
     @Override
-    public Border unmarshall(final JsonNode json,
-                             final JsonNodeUnmarshallContext context) {
-        return BorderMarginPadding.unmarshallBorder(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<Border, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return BorderMarginPadding::unmarshallBorder;
     }
 
     // class............................................................................................................

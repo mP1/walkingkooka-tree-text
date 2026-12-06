@@ -25,8 +25,8 @@ import walkingkooka.color.Color;
 import walkingkooka.color.IndexedColor;
 import walkingkooka.color.NamedColor;
 import walkingkooka.text.LineEnding;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import java.util.List;
@@ -1219,14 +1219,10 @@ public final class TextStyleNodeTest extends TextParentNodeTestCase<TextStyleNod
         return TextStyleNode.class;
     }
 
-    // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
+    // Json.............................................................................................................
 
     @Override
-    public TextStyleNode unmarshall(final JsonNode json,
-                                    final JsonNodeUnmarshallContext context) {
-        return TextStyleNode.unmarshallTextStyleNode(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<TextStyleNode, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return TextStyleNode::unmarshallTextStyleNode;
     }
 }

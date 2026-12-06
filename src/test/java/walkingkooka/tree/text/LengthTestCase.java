@@ -31,6 +31,8 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Optional;
@@ -42,7 +44,7 @@ public abstract class LengthTestCase<L extends Length<V>, V> implements PublicCl
     HashCodeEqualsDefinedTesting2<L>,
     IsMethodTesting<L>,
     JsonNodeMarshallableTesting2<L, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<L>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<L, JsonNodeUnmarshallContext>, L, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<L, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<L>,
     ToStringTesting,

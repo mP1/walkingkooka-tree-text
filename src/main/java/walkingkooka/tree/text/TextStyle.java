@@ -652,10 +652,13 @@ public abstract class TextStyle implements HasValue<Map<TextStylePropertyName<?>
     /**
      * Requires a {@link walkingkooka.tree.json.JsonString} which will be parsed with {@link #parse(String)}.
      */
-    static TextStyle unmarshall(final JsonNode node,
+    static TextStyle unmarshall(final JsonNode jsonNode,
                                 final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+        
         return parse(
-            node.stringOrFail()
+            jsonNode.stringOrFail()
         );
     }
 

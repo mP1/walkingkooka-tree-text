@@ -24,6 +24,7 @@ import walkingkooka.reflect.ConstantsTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.Set;
 
@@ -150,12 +151,8 @@ public final class FontSizeTest extends TextStylePropertyValueTestCase2<FontSize
     }
 
     @Override
-    public FontSize unmarshall(final JsonNode jsonNode,
-                               final JsonNodeUnmarshallContext context) {
-        return FontSize.unmarshall(
-            jsonNode,
-            context
-        );
+    public JsonNodeUnmarshaller<FontSize, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return FontSize::unmarshall;
     }
 
     // hashCode/equals/Comparable.......................................................................................

@@ -141,11 +141,14 @@ public final class FontWeight implements Comparable<FontWeight>,
     /**
      * Factory that creates a {@link FontWeight} from the given node.
      */
-    static FontWeight unmarshall(final JsonNode node,
+    static FontWeight unmarshall(final JsonNode jsonNode,
                                  final JsonNodeUnmarshallContext context) {
-        return node.isString() ?
-            unmarshallString(node.stringOrFail()) :
-            with(node.numberOrFail().intValue());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return jsonNode.isString() ?
+            unmarshallString(jsonNode.stringOrFail()) :
+            with(jsonNode.numberOrFail().intValue());
     }
 
     private static FontWeight unmarshallString(final String value) {

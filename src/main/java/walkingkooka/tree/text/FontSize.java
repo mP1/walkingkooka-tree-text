@@ -89,9 +89,15 @@ public final class FontSize implements Comparable<FontSize>,
     /**
      * Factory that creates a {@link FontSize} from the given node.
      */
-    static FontSize unmarshall(final JsonNode node,
+    static FontSize unmarshall(final JsonNode jsonNode,
                                final JsonNodeUnmarshallContext context) {
-        return with(node.numberOrFail().intValue());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return with(
+            jsonNode.numberOrFail()
+                .intValue()
+        );
     }
 
     @Override

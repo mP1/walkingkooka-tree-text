@@ -254,56 +254,67 @@ public abstract class Length<V> implements HasText,
                                 final JsonNodeUnmarshallContext context) {
         return unmarshall0(
             node,
-            Length::parse
+            Length::parse,
+            context
         );
     }
 
     /**
      * Accepts a json string holding a {@link NoneLength}
      */
-    static NoneLength unmarshallNone(final JsonNode node) {
+    static NoneLength unmarshallNone(final JsonNode jsonNode,
+                                     final JsonNodeUnmarshallContext context) {
         return unmarshall0(
-            node,
-            Length::parseNone
+            jsonNode,
+            Length::parseNone,
+            context
         );
     }
 
     /**
      * Accepts a json string holding a {@link NormalLength}
      */
-    static NormalLength unmarshallNormal(final JsonNode node) {
+    static NormalLength unmarshallNormal(final JsonNode jsonNode,
+                                         final JsonNodeUnmarshallContext context) {
         return unmarshall0(
-            node,
-            Length::parseNormal
+            jsonNode,
+            Length::parseNormal,
+            context
         );
     }
 
     /**
      * Accepts a json string holding a {@link NumberLength}
      */
-    static NumberLength unmarshallNumber(final JsonNode node) {
+    static NumberLength unmarshallNumber(final JsonNode node,
+                                         final JsonNodeUnmarshallContext context) {
         return unmarshall0(
             node,
-            Length::parseNumber
+            Length::parseNumber,
+            context
         );
     }
 
     /**
      * Accepts a json string holding a {@link PixelLength}.
      */
-    static PixelLength unmarshallPixel(final JsonNode node) {
+    static PixelLength unmarshallPixel(final JsonNode jsonNode,
+                                       final JsonNodeUnmarshallContext context) {
         return unmarshall0(
-            node,
-            Length::parsePixels
+            jsonNode,
+            Length::parsePixels,
+            context
         );
     }
 
-    private static <L extends Length<?>> L unmarshall0(final JsonNode node,
-                                                       final Function<String, L> factory) {
-        Objects.requireNonNull(node, "node");
+    private static <L extends Length<?>> L unmarshall0(final JsonNode jsonNode,
+                                                       final Function<String, L> factory,
+                                                       final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
 
         return factory.apply(
-            node.stringOrFail()
+            jsonNode.stringOrFail()
         );
     }
 

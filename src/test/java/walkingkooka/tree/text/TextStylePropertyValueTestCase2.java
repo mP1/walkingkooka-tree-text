@@ -23,11 +23,13 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 public abstract class TextStylePropertyValueTestCase2<V extends JsonNodeMarshallable<JsonNodeMarshallContext>> extends TextStylePropertyValueTestCase<V>
     implements JsonNodeMarshallableTesting2<V, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<V>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<V, JsonNodeUnmarshallContext>, V, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<V, JsonNodeMarshallUnmarshallContext>,
     PublicClassTesting<V> {
 

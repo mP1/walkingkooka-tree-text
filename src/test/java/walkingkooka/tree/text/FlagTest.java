@@ -22,6 +22,7 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import java.util.Locale;
@@ -247,12 +248,8 @@ public final class FlagTest extends TextLeafNodeTestCase<Flag, String>
     }
 
     @Override
-    public Flag unmarshall(final JsonNode from,
-                           final JsonNodeUnmarshallContext context) {
-        return Flag.unmarshallFlag(
-            from,
-            context
-        );
+    public JsonNodeUnmarshaller<Flag, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return Flag::unmarshallFlag;
     }
 
     // canBeEmpty.......................................................................................................

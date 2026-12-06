@@ -18,8 +18,8 @@
 package walkingkooka.tree.text;
 
 import org.junit.jupiter.api.Test;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import java.util.Optional;
@@ -159,18 +159,17 @@ public final class NoneLengthTest extends LengthTestCase<NoneLength, Double> {
         return Optional.empty();
     }
 
+    // Json.............................................................................................................
+
+    @Override
+    public JsonNodeUnmarshaller<NoneLength, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return Length::unmarshallNone;
+    }
+
     // ClassTesting.....................................................................................................
 
     @Override
     public Class<NoneLength> type() {
         return NoneLength.class;
-    }
-
-    // JsonNodeMarshallTesting..........................................................................................
-
-    @Override
-    public NoneLength unmarshall(final JsonNode from,
-                                 final JsonNodeUnmarshallContext context) {
-        return Length.unmarshallNone(from);
     }
 }

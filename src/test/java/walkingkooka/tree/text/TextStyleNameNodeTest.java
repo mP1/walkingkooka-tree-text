@@ -21,8 +21,8 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.Cast;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.map.Maps;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import java.util.List;
@@ -499,8 +499,7 @@ public final class TextStyleNameNodeTest extends TextParentNodeTestCase<TextStyl
     }
 
     @Override
-    public TextStyleNameNode unmarshall(final JsonNode from,
-                                        final JsonNodeUnmarshallContext context) {
-        return TextStyleNameNode.unmarshallTextStyleNameNode(from, context);
+    public JsonNodeUnmarshaller<TextStyleNameNode, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return TextStyleNameNode::unmarshallTextStyleNameNode;
     }
 }

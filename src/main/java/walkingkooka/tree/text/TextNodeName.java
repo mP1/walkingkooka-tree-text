@@ -22,6 +22,8 @@ import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
+import java.util.Objects;
+
 /**
  * The name of an {@link TextNode}.
  */
@@ -44,9 +46,14 @@ public final class TextNodeName extends TextNodeNameName<TextNodeName> {
 
     // JsonNodeContext..................................................................................................
 
-    static TextNodeName unmarshall(final JsonNode node,
+    static TextNodeName unmarshall(final JsonNode jsonNode,
                                    final JsonNodeUnmarshallContext context) {
-        return with(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return with(
+            jsonNode.stringOrFail()
+        );
     }
 
     static {

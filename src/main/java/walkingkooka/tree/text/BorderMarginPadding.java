@@ -355,7 +355,8 @@ abstract class BorderMarginPadding implements HasTextStyle,
                                    final JsonNodeUnmarshallContext context) {
         return unmarshall(
             json,
-            BoxEdge::parseBorder
+            BoxEdge::parseBorder,
+            context
         );
     }
 
@@ -363,7 +364,8 @@ abstract class BorderMarginPadding implements HasTextStyle,
                                    final JsonNodeUnmarshallContext context) {
         return unmarshall(
             json,
-            BoxEdge::parseMargin
+            BoxEdge::parseMargin,
+            context
         );
     }
 
@@ -371,13 +373,18 @@ abstract class BorderMarginPadding implements HasTextStyle,
                                      final JsonNodeUnmarshallContext context) {
         return unmarshall(
             json,
-            BoxEdge::parsePadding
+            BoxEdge::parsePadding,
+            context
         );
     }
 
-    private static <BMP extends BorderMarginPadding> BMP unmarshall(final JsonNode json,
-                                                                    final BiFunction<BoxEdge, String, BMP> parse) {
-        final String string = json.stringOrFail();
+    private static <BMP extends BorderMarginPadding> BMP unmarshall(final JsonNode jsonNode,
+                                                                    final BiFunction<BoxEdge, String, BMP> parse,
+                                                                    final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        final String string = jsonNode.stringOrFail();
         final int space = string.indexOf(' ');
         if(-1 == space || 0 == space) {
             throw new IllegalArgumentException("Missing BoxEdge");

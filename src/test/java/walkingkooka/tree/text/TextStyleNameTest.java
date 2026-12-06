@@ -17,8 +17,8 @@
 
 package walkingkooka.tree.text;
 
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 public final class TextStyleNameTest extends TextNodeNameNameTestCase<TextStyleName> {
 
@@ -28,13 +28,12 @@ public final class TextStyleNameTest extends TextNodeNameNameTestCase<TextStyleN
     }
 
     @Override
-    public Class<TextStyleName> type() {
-        return TextStyleName.class;
+    public JsonNodeUnmarshaller<TextStyleName, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return TextStyleName::unmarshall;
     }
 
     @Override
-    public TextStyleName unmarshall(final JsonNode jsonNode,
-                                    final JsonNodeUnmarshallContext context) {
-        return TextStyleName.unmarshall(jsonNode, context);
+    public Class<TextStyleName> type() {
+        return TextStyleName.class;
     }
 }
