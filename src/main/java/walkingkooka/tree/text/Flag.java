@@ -27,6 +27,7 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Iterator;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
@@ -182,7 +183,9 @@ public final class Flag extends TextLeafNode<String> {
     }
 
     @Override
-    JsonNode marshall(final JsonNodeMarshallContext context) {
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return context.marshall(
             this.value
         );

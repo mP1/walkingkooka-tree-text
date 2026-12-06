@@ -105,7 +105,9 @@ public final class TextPlaceholderNode extends TextLeafNode<TextPlaceholderName>
     }
 
     @Override
-    JsonNode marshall(final JsonNodeMarshallContext context) {
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return context.marshall(this.value);
     }
 

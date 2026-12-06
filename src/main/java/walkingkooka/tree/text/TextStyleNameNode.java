@@ -255,7 +255,9 @@ public final class TextStyleNameNode extends TextParentNode {
     }
 
     @Override
-    JsonNode marshall(final JsonNodeMarshallContext context) {
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return this.addChildrenValuesJson(JsonNode.object()
                 .set(STYLE_NAME_PROPERTY, context.marshall(this.styleName)),
             context);

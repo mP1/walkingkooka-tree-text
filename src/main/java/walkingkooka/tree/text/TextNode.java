@@ -36,6 +36,7 @@ import walkingkooka.tree.expression.HasExpressionNumberKind;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.select.NodeSelector;
 import walkingkooka.tree.select.parser.ExpressionNodeSelectorParserToken;
 
@@ -54,6 +55,7 @@ public abstract class TextNode implements Node<TextNode, TextNodeName, TextStyle
     HasContentType,
     HasText,
     HasTextNode,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     Styleable,
     HasHtml,
     TreePrintable,
@@ -443,7 +445,8 @@ public abstract class TextNode implements Node<TextNode, TextNodeName, TextStyle
 
     // JsonNodeMarshallContext.................................................................................................
 
-    abstract JsonNode marshall(final JsonNodeMarshallContext context);
+    @Override
+    public abstract JsonNode marshall(final JsonNodeMarshallContext context);
 
     // Object ..........................................................................................................
 

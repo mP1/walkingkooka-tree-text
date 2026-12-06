@@ -268,7 +268,9 @@ public final class TextStyleNode extends TextParentNode {
     }
 
     @Override
-    JsonNode marshall(final JsonNodeMarshallContext context) {
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         JsonObject json = JsonNode.object();
         if (this.attributes.isNotEmpty()) {
             json = json.set(STYLES_PROPERTY, this.attributes.marshall(context));

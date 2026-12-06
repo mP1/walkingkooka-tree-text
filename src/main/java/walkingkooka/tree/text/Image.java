@@ -135,7 +135,9 @@ public final class Image extends TextLeafNode<Url> {
     }
 
     @Override
-    JsonNode marshall(final JsonNodeMarshallContext context) {
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return context.marshall(
             this.value
         );
