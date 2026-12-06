@@ -42,6 +42,7 @@ import walkingkooka.text.printer.TreePrintable;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.patch.Patchable;
 
@@ -68,7 +69,8 @@ public abstract class TextStyle implements HasValue<Map<TextStylePropertyName<?>
     CanBeEmpty,
     HasContentType,
     HasProperties,
-    HasTextStyleCaseSensitivity {
+    HasTextStyleCaseSensitivity,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     /**
      * Tests if the given {@link Class} is for a {@link TextStyle}.
@@ -645,7 +647,7 @@ public abstract class TextStyle implements HasValue<Map<TextStylePropertyName<?>
     @Override
     abstract public String toString();
 
-    // JsonNodeContext..................................................................................................
+    // Json.............................................................................................................
 
     /**
      * Requires a {@link walkingkooka.tree.json.JsonString} which will be parsed with {@link #parse(String)}.
@@ -657,7 +659,10 @@ public abstract class TextStyle implements HasValue<Map<TextStylePropertyName<?>
         );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return JsonNode.string(
             this.text()
         );
