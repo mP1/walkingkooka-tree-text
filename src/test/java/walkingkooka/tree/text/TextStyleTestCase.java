@@ -33,8 +33,7 @@ import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
@@ -51,8 +50,8 @@ public abstract class TextStyleTestCase<T extends TextStyle> implements PackageP
     StyleableTesting2<TextStyle>,
     CanBeEmptyTesting,
     HasPropertiesTesting,
-    HashCodeEqualsDefinedTesting2<TextStyle>,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<TextStyle, JsonNodeMarshallContext>, TextStyle, JsonNodeMarshallContext>,
+    HashCodeEqualsDefinedTesting2<T>,
+    JsonNodeMarshallableTesting2<T, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<TextStyle>,
     JsonNodeMarshallerUnmarshallerTesting<TextStyle, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting,
@@ -637,9 +636,8 @@ public abstract class TextStyleTestCase<T extends TextStyle> implements PackageP
     // Json.............................................................................................................
 
     @Override
-    public JsonNodeMarshaller<TextStyle, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final TextStyle textStyle,
-                final JsonNodeMarshallContext context) -> context.marshall(textStyle);
+    public T createJsonMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override
@@ -652,7 +650,7 @@ public abstract class TextStyleTestCase<T extends TextStyle> implements PackageP
     }
 
     @Override
-    public final TextStyle createJsonNodeMarshallingValue() {
+    public final T createJsonNodeMarshallingValue() {
         return this.createObject();
     }
 
