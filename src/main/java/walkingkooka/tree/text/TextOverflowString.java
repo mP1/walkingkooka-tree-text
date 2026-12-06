@@ -22,6 +22,7 @@ import walkingkooka.text.CharSequences;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 
+import java.util.Objects;
 import java.util.Optional;
 
 final class TextOverflowString extends TextOverflow {
@@ -93,10 +94,11 @@ final class TextOverflowString extends TextOverflow {
         return CharSequences.quoteAndEscape(this.value).toString();
     }
 
-    // JsonNodeContext..................................................................................................
+    // JsonNodeMarshallable.............................................................................................
 
     @Override
-    JsonNode marshall(final JsonNodeMarshallContext context) {
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
         return JsonNode.string(this.text());
     }
 }

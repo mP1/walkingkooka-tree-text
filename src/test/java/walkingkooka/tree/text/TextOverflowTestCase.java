@@ -25,8 +25,7 @@ import walkingkooka.reflect.TypeNameTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
@@ -34,7 +33,7 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 public abstract class TextOverflowTestCase<T extends TextOverflow> extends TextStylePropertyValueTestCase<TextOverflow>
     implements HashCodeEqualsDefinedTesting2<TextOverflow>,
     TypeNameTesting<TextOverflow>,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<TextOverflow, JsonNodeMarshallContext>, TextOverflow, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<TextOverflow, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<TextOverflow>,
     JsonNodeMarshallerUnmarshallerTesting<TextOverflow, JsonNodeMarshallUnmarshallContext>,
     PackagePrivateClassTesting<TextOverflow> {
@@ -58,9 +57,8 @@ public abstract class TextOverflowTestCase<T extends TextOverflow> extends TextS
     }
 
     @Override
-    public JsonNodeMarshaller<TextOverflow, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final TextOverflow textOverflow,
-                final JsonNodeMarshallContext context) -> context.marshall(textOverflow);
+    public final TextOverflow createJsonMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override
