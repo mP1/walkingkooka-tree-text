@@ -58,7 +58,7 @@ public abstract class TextOverflowTestCase<T extends TextOverflow> extends TextS
     }
 
     @Override
-    public final TextOverflow createJsonMarshallable() {
+    public final TextOverflow createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

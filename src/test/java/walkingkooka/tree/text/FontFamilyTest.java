@@ -133,7 +133,7 @@ public final class FontFamilyTest implements NameTesting<FontFamily, FontFamily>
     }
 
     @Override
-    public FontFamily createJsonMarshallable() {
+    public FontFamily createJsonNodeMarshallable() {
         return this.createObject();
     }
 

@@ -233,7 +233,7 @@ public abstract class LengthTestCase<L extends Length<V>, V> implements PublicCl
     // json.............................................................................................................
 
     @Override
-    public L createJsonMarshallable() {
+    public L createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

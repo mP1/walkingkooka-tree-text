@@ -249,7 +249,7 @@ public abstract class TextNodeTestCase2<N extends TextNode> extends TextNodeTest
     // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
 
     @Override
-    public N createJsonMarshallable() {
+    public N createJsonNodeMarshallable() {
         return this.createTextNode();
     }
 

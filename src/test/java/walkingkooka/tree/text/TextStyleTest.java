@@ -1607,7 +1607,7 @@ public final class TextStyleTest implements PublicClassTesting<TextStyle>,
     }
 
     @Override
-    public TextStyle createJsonMarshallable() {
+    public TextStyle createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 
