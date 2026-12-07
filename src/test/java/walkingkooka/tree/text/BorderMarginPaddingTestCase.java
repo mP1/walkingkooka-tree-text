@@ -646,7 +646,7 @@ public abstract class BorderMarginPaddingTestCase<T extends BorderMarginPadding>
     // json.............................................................................................................
 
     @Override
-    public final JsonNodeMarshaller<T, JsonNodeMarshallContext> createJsonMarshaller() {
+    public final JsonNodeMarshaller<T, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final T borderMarginPadding,
                 final JsonNodeMarshallContext context) -> context.marshall(borderMarginPadding);
     }
