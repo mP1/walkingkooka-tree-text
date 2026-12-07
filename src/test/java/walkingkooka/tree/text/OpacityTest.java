@@ -30,8 +30,7 @@ import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
@@ -47,7 +46,7 @@ public final class OpacityTest implements PublicClassTesting<Opacity>,
     ConstantsTesting<Opacity>,
     HasTextTesting,
     ParseStringTesting<Opacity>,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<Opacity, JsonNodeMarshallContext>, Opacity, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<Opacity, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<Opacity, JsonNodeUnmarshallContext>, Opacity, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<Opacity, JsonNodeMarshallUnmarshallContext>,
     ToStringTesting,
@@ -273,9 +272,8 @@ public final class OpacityTest implements PublicClassTesting<Opacity>,
     }
 
     @Override
-    public JsonNodeMarshaller<Opacity, JsonNodeMarshallContext> createJsonNodeMarshaller() {
-        return (final Opacity opacity,
-                final JsonNodeMarshallContext context) -> context.marshall(opacity);
+    public Opacity createJsonNodeMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override

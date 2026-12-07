@@ -26,6 +26,7 @@ import walkingkooka.text.HasText;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallException;
 
@@ -36,7 +37,8 @@ import java.util.Objects;
  */
 public final class Opacity implements Comparable<Opacity>,
     HasValue<Double>,
-    HasText {
+    HasText,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     private final static double TRANSPARENT_VALUE = 0;
     private final static double OPAQUE_VALUE = 1;
@@ -159,7 +161,8 @@ public final class Opacity implements Comparable<Opacity>,
 
     @Override
     public String text() {
-        return this.marshall(null).text();
+        return this.marshall0()
+            .text();
     }
 
     // JsonNodeContext..................................................................................................
@@ -188,7 +191,14 @@ public final class Opacity implements Comparable<Opacity>,
         throw new JsonNodeUnmarshallException("Unknown opacity " + CharSequences.quote(value), node);
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
+        return this.marshall0();
+    }
+
+    private JsonNode marshall0() {
         return TRANSPARENT_VALUE == this.value ?
             TRANSPARENT_JSON :
             OPAQUE_VALUE == this.value ?
