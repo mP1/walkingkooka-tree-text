@@ -164,7 +164,7 @@ public final class TextOverflowTest implements PublicClassTesting<TextOverflow>,
     // json.............................................................................................................
 
     @Override
-    public JsonNodeMarshaller<TextOverflow, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<TextOverflow, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final TextOverflow textOverflow,
                 final JsonNodeMarshallContext context) -> context.marshall(textOverflow);
     }
