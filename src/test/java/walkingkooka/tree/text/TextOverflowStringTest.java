@@ -31,12 +31,18 @@ public final class TextOverflowStringTest extends TextOverflowTestCase<TextOverf
 
     @Test
     public void testWithNullFails() {
-        assertThrows(NullPointerException.class, () -> TextOverflowString.with(null));
+        assertThrows(
+            NullPointerException.class,
+            () -> TextOverflowString.with(null)
+        );
     }
 
     @Test
     public void testWithEmptyFails() {
-        assertThrows(IllegalArgumentException.class, () -> TextOverflowString.with(""));
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> TextOverflowString.with("")
+        );
     }
 
     @Test
@@ -49,17 +55,26 @@ public final class TextOverflowStringTest extends TextOverflowTestCase<TextOverf
 
     @Test
     public void testIsClip() {
-        this.checkEquals(false, TextOverflowString.with(TEXT).isClip());
+        this.checkEquals(
+            false,
+            TextOverflowString.with(TEXT).isClip()
+        );
     }
 
     @Test
     public void testIsEllipse() {
-        this.checkEquals(false, TextOverflowString.with(TEXT).isEllipse());
+        this.checkEquals(
+            false,
+            TextOverflowString.with(TEXT).isEllipse()
+        );
     }
 
     @Test
     public void testIsString() {
-        this.checkEquals(true, TextOverflowString.with(TEXT).isString());
+        this.checkEquals(
+            true,
+            TextOverflowString.with(TEXT).isString()
+        );
     }
 
     @Test
@@ -75,17 +90,26 @@ public final class TextOverflowStringTest extends TextOverflowTestCase<TextOverf
 
     @Test
     public void testEqualsDifferentEllipsis() {
-        this.checkNotEquals(TextOverflowString.with("abc123"), TextOverflow.ELLIPSIS);
+        this.checkNotEquals(
+            TextOverflowString.with("abc123"),
+            TextOverflow.ELLIPSIS
+        );
     }
 
     @Test
     public void testEqualsDifferentString() {
-        this.checkNotEquals(TextOverflowString.with("abc123"), TextOverflowString.with("different"));
+        this.checkNotEquals(
+            TextOverflowString.with("abc123"),
+            TextOverflowString.with("different")
+        );
     }
 
     @Test
     public void testToString() {
-        this.toStringAndCheck(this.createTextStylePropertyValue(), CharSequences.quoteAndEscape(TEXT).toString());
+        this.toStringAndCheck(
+            this.createTextStylePropertyValue(),
+            CharSequences.quoteAndEscape(TEXT).toString()
+        );
     }
 
     @Test
