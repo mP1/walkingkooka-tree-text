@@ -112,7 +112,7 @@ public abstract class TextNodeNameNameTestCase<N extends Name & Comparable<N> & 
     // Json.............................................................................................................
 
     @Override
-    public N createJsonMarshallable() {
+    public N createJsonNodeMarshallable() {
         return this.createObject();
     }
 

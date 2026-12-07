@@ -231,7 +231,7 @@ public class TextNodeListTest implements ListTesting2<TextNodeList, TextNode>,
     }
 
     @Override
-    public TextNodeList createJsonMarshallable() {
+    public TextNodeList createJsonNodeMarshallable() {
         return this.createList();
     }
 

@@ -40,7 +40,7 @@ public abstract class TextStylePropertyValueTestCase2<V extends JsonNodeMarshall
     // Json.............................................................................................................
 
     @Override
-    public final V createJsonMarshallable() {
+    public final V createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

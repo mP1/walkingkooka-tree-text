@@ -83,7 +83,7 @@ public final class LengthTest implements PublicClassTesting<Length<?>>,
     // Json.............................................................................................................
 
     @Override
-    public Length<?> createJsonMarshallable() {
+    public Length<?> createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

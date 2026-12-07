@@ -299,7 +299,7 @@ public final class TextStyleListTest implements ImmutableListTesting<TextStyleLi
     }
 
     @Override
-    public TextStyleList createJsonMarshallable() {
+    public TextStyleList createJsonNodeMarshallable() {
         return this.createList();
     }
 

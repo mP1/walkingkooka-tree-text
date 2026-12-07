@@ -637,7 +637,7 @@ public abstract class TextStyleTestCase<T extends TextStyle> implements PackageP
     // Json.............................................................................................................
 
     @Override
-    public T createJsonMarshallable() {
+    public T createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 
