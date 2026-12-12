@@ -31,6 +31,14 @@ public final class HasTextStyleTestingTest implements HasTextStyleTesting,
         );
     }
 
+    @Test
+    public void testOptionalConstantsDifferent() {
+        this.checkNotEquals(
+            TEXT_STYLE,
+            DIFFERENT_TEXT_STYLE
+        );
+    }
+
     // class............................................................................................................
 
     @Override
