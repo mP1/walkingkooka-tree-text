@@ -20,6 +20,8 @@ package walkingkooka.tree.text;
 import walkingkooka.color.Color;
 import walkingkooka.text.printer.TreePrintableTesting;
 
+import java.util.Optional;
+
 public interface HasTextStyleTesting extends TreePrintableTesting {
 
     TextStyle TEXT_STYLE = TextStyle.EMPTY.set(
@@ -31,6 +33,10 @@ public interface HasTextStyleTesting extends TreePrintableTesting {
         TextStylePropertyName.COLOR,
         Color.WHITE
     );
+
+    Optional<TextStyle> OPTIONAL_TEXT_STYLE = Optional.of(TEXT_STYLE);
+
+    Optional<TextStyle> OPTIONAL_DIFFERENT_TEXT_STYLE = Optional.of(DIFFERENT_TEXT_STYLE);
 
     default void textStyleAndCheck(final HasTextStyle has,
                                    final TextStyle expected) {
