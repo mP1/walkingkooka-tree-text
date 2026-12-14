@@ -283,7 +283,7 @@ public final class TextStyleListTest implements ImmutableListTesting<TextStyleLi
     }
 
     @Override
-    public TextStyleList createHasCsvStringListTsvStringList() {
+    public TextStyleList createHasCsvStringListPipeStringListSemiColonStringListTsvStringList() {
         return this.createList();
     }
 
