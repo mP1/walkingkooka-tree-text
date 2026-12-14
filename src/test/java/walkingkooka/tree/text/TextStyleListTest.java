@@ -19,7 +19,7 @@ package walkingkooka.tree.text;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.CsvStringList;
-import walkingkooka.collect.list.HasCsvStringListTsvStringListTesting2;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.reflect.ThrowableTesting;
@@ -38,7 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class TextStyleListTest implements ImmutableListTesting<TextStyleList, TextStyle>,
     HasTextStyleTesting,
-    HasCsvStringListTsvStringListTesting2<TextStyleList>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<TextStyleList>,
     JsonNodeMarshallableTesting2<TextStyleList, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<TextStyleList, JsonNodeUnmarshallContext>, TextStyleList, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<TextStyleList, JsonNodeMarshallUnmarshallContext>,
