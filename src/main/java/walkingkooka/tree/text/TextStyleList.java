@@ -18,7 +18,7 @@
 package walkingkooka.tree.text;
 
 import walkingkooka.collect.list.CsvStringList;
-import walkingkooka.collect.list.HasCsvStringListTsvStringList;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
@@ -39,7 +39,7 @@ import java.util.stream.Collectors;
  */
 public final class TextStyleList extends AbstractList<TextStyle>
     implements ImmutableListDefaults<TextStyleList, TextStyle>,
-    HasCsvStringListTsvStringList,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
     JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     public static TextStyleList fromStringLikeList(final StringLikeList stringLikeList) {
