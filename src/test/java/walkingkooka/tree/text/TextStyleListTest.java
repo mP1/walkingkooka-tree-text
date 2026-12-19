@@ -253,6 +253,28 @@ public final class TextStyleListTest implements ImmutableListTesting<TextStyleLi
         );
     }
 
+    // HasPipeStringList................................................................................................
+
+    @Test
+    public void testPipeStringList() {
+        this.pipeStringListAndCheck(
+            TextStyleList.EMPTY.concat(TEXT_STYLE)
+                .concat(DIFFERENT_TEXT_STYLE),
+            "\"color: black\"|\"color: white\""
+        );
+    }
+
+    // HasSemiColonStringList...........................................................................................
+
+    @Test
+    public void testSemiColonStringList() {
+        this.semiColonStringListAndCheck(
+            TextStyleList.EMPTY.concat(TEXT_STYLE)
+                .concat(DIFFERENT_TEXT_STYLE),
+            "\"color: black\";\"color: white\""
+        );
+    }
+    
     // HasTsvStringList.................................................................................................
 
     @Test
