@@ -39,7 +39,7 @@ import java.util.stream.Collectors;
  */
 public final class TextStyleList extends AbstractList<TextStyle>
     implements ImmutableListDefaults<TextStyleList, TextStyle>,
-    HasCsvStringListPipeStringListSemiColonStringListTsvStringList<TextStyle>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
     JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     public static TextStyleList fromStringLikeList(final StringLikeList stringLikeList) {

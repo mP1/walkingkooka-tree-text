@@ -38,7 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class TextStyleListTest implements ImmutableListTesting<TextStyleList, TextStyle>,
     HasTextStyleTesting,
-    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<TextStyleList, TextStyle>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<TextStyleList>,
     JsonNodeMarshallableTesting2<TextStyleList, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<TextStyleList, JsonNodeUnmarshallContext>, TextStyleList, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<TextStyleList, JsonNodeMarshallUnmarshallContext>,
