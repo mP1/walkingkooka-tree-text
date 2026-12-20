@@ -116,7 +116,7 @@ public final class TextStyleList extends AbstractList<TextStyle>
     // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
 
     @Override
-    public <T extends DelimiterStringList> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+    public <T extends DelimiterStringList<T>> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
         Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
 
         return (T) delimiterSeparatedValuesKind.empty()
