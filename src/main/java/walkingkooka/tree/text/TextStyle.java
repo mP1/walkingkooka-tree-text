@@ -21,12 +21,11 @@ import walkingkooka.CanBeEmpty;
 import walkingkooka.Cast;
 import walkingkooka.HasValue;
 import walkingkooka.InvalidCharacterException;
-import walkingkooka.collect.list.CsvStringList;
-import walkingkooka.collect.list.HasCsvStringList;
-import walkingkooka.collect.list.HasTsvStringList;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.DelimiterStringList;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
-import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.collect.map.Maps;
 import walkingkooka.color.Color;
 import walkingkooka.net.header.HasContentType;
@@ -62,8 +61,7 @@ public abstract class TextStyle implements HasValue<Map<TextStylePropertyName<?>
     Patchable<TextStyle>,
     TreePrintable,
     HasCaseSensitivity,
-    HasCsvStringList,
-    HasTsvStringList,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
     HasText,
     Styleable,
     CanBeEmpty,
@@ -756,13 +754,15 @@ public abstract class TextStyle implements HasValue<Map<TextStylePropertyName<?>
 
     public final static MediaType CONTENT_TYPE = HasContentType.json(TextStyle.class);
 
-    // HasCsvStringList.................................................................................................
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
 
     @Override
-    public CsvStringList csvStringList() {
+    public final <T extends DelimiterStringList<T>> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+        Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
+
         final List<String> strings = Lists.array();
 
-        for(final Entry<TextStylePropertyName<?>, ?> nameAndValue : this.textStylePropertiesMap().entrySet()) {
+        for (final Entry<TextStylePropertyName<?>, ?> nameAndValue : this.textStylePropertiesMap().entrySet()) {
             final TextStylePropertyName<?> name = nameAndValue.getKey();
             final Object value = nameAndValue.getValue();
 
@@ -774,16 +774,8 @@ public abstract class TextStyle implements HasValue<Map<TextStylePropertyName<?>
             );
         }
 
-        return CsvStringList.EMPTY.setElements(strings);
-    }
-
-    // HasTsvStringList.................................................................................................
-
-    @Override
-    public TsvStringList tsvStringList() {
-        return TsvStringList.EMPTY.setElements(
-            this.csvStringList()
-        );
+        return (T) delimiterSeparatedValuesKind.empty()
+            .setElements(strings);
     }
 
     // HasTextStyle.....................................................................................................
