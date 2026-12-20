@@ -184,12 +184,22 @@ public final class TextNodeList extends AbstractList<TextNode>
             .setElements(
                 this.stream()
                     .map(
-                        (final TextNode textNode) -> null == textNode ?
-                            "" :
-                            JSON_NODE_MARSHALL_CONTEXT.marshallWithType(textNode)
-                                .toString()
+                        TextNodeList::toDelimiterString
                     ).collect(Collectors.toList())
             );
+    }
+
+    /**
+     * Handles converting individual nullable {@link TextNode} into a {@link String} which will appear within a
+     * {@link DelimiterStringList}.
+     * <br>
+     * This exists mostly to assist SpreadsheetCell support for {@link HasCsvStringListPipeStringListSemiColonStringListTsvStringList}.
+     */
+    public static String toDelimiterString(final TextNode textNode) {
+        return null == textNode ?
+            "" :
+            JSON_NODE_MARSHALL_CONTEXT.marshallWithType(textNode)
+                .toString();
     }
 
     private final static JsonNodeMarshallContext JSON_NODE_MARSHALL_CONTEXT = JsonNodeMarshallContexts.basic();
