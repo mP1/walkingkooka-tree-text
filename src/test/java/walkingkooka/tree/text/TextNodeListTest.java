@@ -357,6 +357,47 @@ public class TextNodeListTest implements ListTesting2<TextNodeList, TextNode>,
             );
     }
 
+    // toDelimiterString................................................................................................
+
+    @Test
+    public void testToDelimiterStringWithNull() {
+        this.toDelimiterStringAndCheck(
+            null,
+            ""
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringWithText() {
+        this.toDelimiterStringAndCheck(
+            TextNode.text("Hello"),
+            "{\n" +
+                "  \"type\": \"text\",\n" +
+                "  \"value\": \"Hello\"\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringWithImageLink() {
+        this.toDelimiterStringAndCheck(
+            TextNode.image(ABSOLUTE_URL),
+            "{\n" +
+                "  \"type\": \"image\",\n" +
+                "  \"value\": \"https://example.com\"\n" +
+                "}"
+        );
+    }
+
+    private void toDelimiterStringAndCheck(final TextNode textNode,
+                                           final String expected) {
+        this.checkEquals(
+            TextNodeList.toDelimiterString(textNode),
+            expected,
+            () -> String.valueOf(textNode)
+        );
+    }
+
     // fromStringLikeList...............................................................................................
 
     @Test
