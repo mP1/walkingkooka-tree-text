@@ -18,11 +18,15 @@
 package walkingkooka.tree.text;
 
 import walkingkooka.Cast;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.DelimiterStringList;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContexts;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -30,6 +34,7 @@ import java.util.AbstractList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  * An immutable list of {@link TextNode}. This exists primarily to support marshalling/unmarshalling JSON which does
@@ -51,7 +56,8 @@ import java.util.Objects;
  */
 public final class TextNodeList extends AbstractList<TextNode>
     implements ImmutableListDefaults<TextNodeList, TextNode>,
-    JsonNodeMarshallable<JsonNodeMarshallContext> {
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList {
 
     public static TextNodeList EMPTY = new TextNodeList(Lists.empty());
 
@@ -136,4 +142,24 @@ public final class TextNodeList extends AbstractList<TextNode>
             TextNodeList.class
         );
     }
+
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
+
+    @Override
+    public <T extends DelimiterStringList<T>> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+        Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
+
+        return (T) delimiterSeparatedValuesKind.empty()
+            .setElements(
+                this.stream()
+                    .map(
+                        (final TextNode textNode) -> null == textNode ?
+                            "" :
+                            JSON_NODE_MARSHALL_CONTEXT.marshallWithType(textNode)
+                                .toString()
+                    ).collect(Collectors.toList())
+            );
+    }
+
+    private final static JsonNodeMarshallContext JSON_NODE_MARSHALL_CONTEXT = JsonNodeMarshallContexts.basic();
 }
