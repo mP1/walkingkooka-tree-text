@@ -296,13 +296,16 @@ public final class TextStyleTest implements PublicClassTesting<TextStyle>,
 
     @Test
     public void testSetChildrenEmpty() {
-        final TextStyle textStyle = this.TEXT_STYLE;
         final List<TextNode> children = TextStyleNode.NO_CHILDREN;
 
-        this.setChildrenAndCheck(textStyle,
+        this.setChildrenAndCheck(
+            TEXT_STYLE,
             children,
             TextNode.style(children)
-                .setAttributes(textStyle.value()));
+                .setAttributes(
+                    TEXT_STYLE.value()
+                )
+        );
     }
 
     @Test
@@ -321,15 +324,14 @@ public final class TextStyleTest implements PublicClassTesting<TextStyle>,
 
     @Test
     public void testSetChildrenAndProperties() {
-        final TextStyle textStyle = this.TEXT_STYLE;
         final List<TextNode> children = this.children();
 
         this.setChildrenAndCheck(
-            textStyle,
+            TEXT_STYLE,
             children,
             TextNode.style(children)
                 .setAttributes(
-                    textStyle.value()
+                    TEXT_STYLE.value()
                 )
         );
     }
@@ -1635,11 +1637,9 @@ public final class TextStyleTest implements PublicClassTesting<TextStyle>,
 
     @Test
     public void testTextStyle() {
-        final TextStyle textStyle = this.TEXT_STYLE;
-
         assertSame(
-            textStyle,
-            textStyle.textStyle()
+            TEXT_STYLE,
+            TEXT_STYLE.textStyle()
         );
     }
 
