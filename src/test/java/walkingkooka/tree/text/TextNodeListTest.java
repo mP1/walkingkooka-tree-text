@@ -18,10 +18,16 @@
 package walkingkooka.tree.text;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.ListTesting2;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.list.PipeStringList;
+import walkingkooka.collect.list.SemiColonStringList;
+import walkingkooka.collect.list.StringLikeList;
+import walkingkooka.collect.list.StringList;
+import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.net.HasAbsoluteUrlTesting;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
@@ -33,6 +39,8 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class TextNodeListTest implements ListTesting2<TextNodeList, TextNode>,
     PublicClassTesting<TextNodeList>,
@@ -349,6 +357,84 @@ public class TextNodeListTest implements ListTesting2<TextNodeList, TextNode>,
             );
     }
 
+    // fromStringLikeList...............................................................................................
+
+    @Test
+    public void testFromStringLikeListWithNullFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> TextNodeList.fromStringLikeList(null)
+        );
+    }
+
+    @Test
+    public void testFromStringLikeListWithEmpty() {
+        this.fromStringLikeList(
+            StringList.EMPTY,
+            TextNodeList.EMPTY
+        );
+    }
+
+    @Test
+    public void testFromStringLikeListWithCsvStringListNotEmpty() {
+        this.fromStringLikeList(
+            CsvStringList.parse(
+                "\"{\n  \"\"type\"\": \"\"text\"\",\n  \"\"value\"\": \"\"ABC\"\"\n}\"," +
+                    "," +
+                    "\"{\n  \"\"type\"\": \"\"hyperlink\"\",\n  \"\"value\"\": {\n    \"\"url\"\": \"\"https://example.com\"\"\n  }\n}\""
+            ),
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
+        );
+    }
+
+    @Test
+    public void testFromStringLikeListWithPipeStringList() {
+        this.fromStringLikeList(
+            PipeStringList.parse(
+                "\"{\n  \"\"type\"\": \"\"text\"\",\n  \"\"value\"\": \"\"ABC\"\"\n}\"|" +
+                    "|" +
+                    "\"{\n  \"\"type\"\": \"\"hyperlink\"\",\n  \"\"value\"\": {\n    \"\"url\"\": \"\"https://example.com\"\"\n  }\n}\""
+
+            ),
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
+        );
+    }
+
+    @Test
+    public void testFromStringLikeListWithSemiStringList() {
+        this.fromStringLikeList(
+            SemiColonStringList.parse(
+                "\"{\n  \"\"type\"\": \"\"text\"\",\n  \"\"value\"\": \"\"ABC\"\"\n}\";" +
+                    ";" +
+                    "\"{\n  \"\"type\"\": \"\"hyperlink\"\",\n  \"\"value\"\": {\n    \"\"url\"\": \"\"https://example.com\"\"\n  }\n}\""
+
+            ),
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
+        );
+    }
+
+    @Test
+    public void testFromStringLikeListWithTsvStringList() {
+        this.fromStringLikeList(
+            TsvStringList.parse(
+                "\"{\n  \"\"type\"\": \"\"text\"\",\n  \"\"value\"\": \"\"ABC\"\"\n}\"\t" +
+                    "\t" +
+                    "\"{\n  \"\"type\"\": \"\"hyperlink\"\",\n  \"\"value\"\": {\n    \"\"url\"\": \"\"https://example.com\"\"\n  }\n}\""
+
+            ),
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
+        );
+    }
+
+    private void fromStringLikeList(final StringLikeList strings,
+                                    final TextNodeList expected) {
+        this.checkEquals(
+            expected,
+            TextNodeList.fromStringLikeList(strings),
+            strings::toString
+        );
+    }
+    
     // class............................................................................................................
 
     @Override

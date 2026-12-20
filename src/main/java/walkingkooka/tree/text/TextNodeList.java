@@ -23,13 +23,19 @@ import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.list.StringLikeList;
+import walkingkooka.currency.CurrencyLocaleContexts;
+import walkingkooka.text.CharSequences;
+import walkingkooka.tree.expression.ExpressionNumberKind;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContexts;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContexts;
 
+import java.math.MathContext;
 import java.util.AbstractList;
 import java.util.Collection;
 import java.util.List;
@@ -58,6 +64,31 @@ public final class TextNodeList extends AbstractList<TextNode>
     implements ImmutableListDefaults<TextNodeList, TextNode>,
     JsonNodeMarshallable<JsonNodeMarshallContext>,
     HasCsvStringListPipeStringListSemiColonStringListTsvStringList {
+
+    public static TextNodeList fromStringLikeList(final StringLikeList stringLikeList) {
+        Objects.requireNonNull(stringLikeList, "stringLikeList");
+
+        return EMPTY.setElements(
+            stringLikeList.stream()
+                .map(
+                    (final String string) -> CharSequences.isNullOrEmpty(string) ?
+                        null :
+                        (TextNode)
+                            JSON_NODE_UNMARSHALL_CONTEXT.unmarshallWithType(
+                                JsonNode.parse(string)
+                            )
+                ).collect(Collectors.toList())
+        );
+    }
+
+    private final static JsonNodeUnmarshallContext JSON_NODE_UNMARSHALL_CONTEXT = JsonNodeUnmarshallContexts.basic(
+        ExpressionNumberKind.BIG_DECIMAL,
+        (final String name) -> {
+            throw new UnsupportedOperationException();
+        }, // CanParseEnvironmentValueName
+        CurrencyLocaleContexts.fake(), // CurrencyCodeLanguageTagContext
+        MathContext.DECIMAL32
+    );
 
     public static TextNodeList EMPTY = new TextNodeList(Lists.empty());
 
