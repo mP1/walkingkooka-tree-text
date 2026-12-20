@@ -70,15 +70,23 @@ public final class TextNodeList extends AbstractList<TextNode>
 
         return EMPTY.setElements(
             stringLikeList.stream()
-                .map(
-                    (final String string) -> CharSequences.isNullOrEmpty(string) ?
-                        null :
-                        (TextNode)
-                            JSON_NODE_UNMARSHALL_CONTEXT.unmarshallWithType(
-                                JsonNode.parse(string)
-                            )
-                ).collect(Collectors.toList())
+                .map(TextNodeList::fromString)
+                .collect(Collectors.toList())
         );
+    }
+
+    /**
+     * Handles converting individual {@link String} including null / empty into {@link TextNode} instance.
+     * <br>
+     * This exists primarily to support SpreadsheetCell#fromDelimiterStringList
+     */
+    public static TextNode fromString(final String string) {
+        return CharSequences.isNullOrEmpty(string) ?
+            null :
+            (TextNode)
+                JSON_NODE_UNMARSHALL_CONTEXT.unmarshallWithType(
+                    JsonNode.parse(string)
+                );
     }
 
     private final static JsonNodeUnmarshallContext JSON_NODE_UNMARSHALL_CONTEXT = JsonNodeUnmarshallContexts.basic(
