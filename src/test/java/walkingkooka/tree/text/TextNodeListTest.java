@@ -398,6 +398,41 @@ public class TextNodeListTest implements ListTesting2<TextNodeList, TextNode>,
         );
     }
 
+    // fromString.......................................................................................................
+
+    @Test
+    public void testFromStringWithNull() {
+        this.fromStringAndCheck(
+            null,
+            null
+        );
+    }
+
+    @Test
+    public void testFromStringWithEmptyString() {
+        this.fromStringAndCheck(
+            "",
+            null
+        );
+    }
+
+    @Test
+    public void testFromStringWithText() {
+        this.fromStringAndCheck(
+            "{\n  \"type\": \"text\",\n  \"value\": \"ABC\"\n}",
+            TextNode.text("ABC")
+        );
+    }
+
+    private void fromStringAndCheck(final String string,
+                                    final TextNode expected) {
+        this.checkEquals(
+            expected,
+            TextNodeList.fromString(string),
+            () -> String.valueOf(string)
+        );
+    }
+
     // fromStringLikeList...............................................................................................
 
     @Test
