@@ -296,7 +296,7 @@ public class TextNodeListTest implements ListTesting2<TextNodeList, TextNode>,
     @Test
     public void testCsvStringListWithEmpty() {
         this.csvStringListAndCheck(
-            TextStyleList.EMPTY,
+            TextNodeList.EMPTY,
             ""
         );
     }
