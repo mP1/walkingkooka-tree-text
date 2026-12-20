@@ -18,6 +18,7 @@
 package walkingkooka.tree.text;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.ListTesting2;
 import walkingkooka.collect.list.Lists;
@@ -39,7 +40,8 @@ public class TextNodeListTest implements ListTesting2<TextNodeList, TextNode>,
     ImmutableListTesting<TextNodeList, TextNode>,
     JsonNodeMarshallableTesting2<TextNodeList, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<TextNodeList, JsonNodeUnmarshallContext>, TextNodeList, JsonNodeUnmarshallContext>,
-    JsonNodeMarshallerUnmarshallerTesting<TextNodeList, JsonNodeMarshallUnmarshallContext> {
+    JsonNodeMarshallerUnmarshallerTesting<TextNodeList, JsonNodeMarshallUnmarshallContext>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<TextNodeList> {
 
     private final static TextNode TEXT_NODE1 = TextNode.text("Hello");
 
@@ -279,6 +281,72 @@ public class TextNodeListTest implements ListTesting2<TextNodeList, TextNode>,
             list,
             first
         );
+    }
+
+    // HasCsvStringList.................................................................................................
+
+    @Test
+    public void testCsvStringListWithEmpty() {
+        this.csvStringListAndCheck(
+            TextStyleList.EMPTY,
+            ""
+        );
+    }
+
+    @Test
+    public void testCsvStringListWithNotEmpty() {
+        this.csvStringListAndCheck(
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
+            "\"{\n  \"\"type\"\": \"\"text\"\",\n  \"\"value\"\": \"\"ABC\"\"\n}\"," +
+                "," +
+                "\"{\n  \"\"type\"\": \"\"hyperlink\"\",\n  \"\"value\"\": {\n    \"\"url\"\": \"\"https://example.com\"\"\n  }\n}\""
+        );
+    }
+
+    // HasPipeStringList................................................................................................
+
+    @Test
+    public void testPipeStringList() {
+        this.pipeStringListAndCheck(
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
+            "\"{\n  \"\"type\"\": \"\"text\"\",\n  \"\"value\"\": \"\"ABC\"\"\n}\"|" +
+                "|" +
+                "\"{\n  \"\"type\"\": \"\"hyperlink\"\",\n  \"\"value\"\": {\n    \"\"url\"\": \"\"https://example.com\"\"\n  }\n}\""
+        );
+    }
+
+    // HasSemiColonStringList...........................................................................................
+
+    @Test
+    public void testSemiColonStringList() {
+        this.semiColonStringListAndCheck(
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
+            "\"{\n  \"\"type\"\": \"\"text\"\",\n  \"\"value\"\": \"\"ABC\"\"\n}\";" +
+                ";" +
+                "\"{\n  \"\"type\"\": \"\"hyperlink\"\",\n  \"\"value\"\": {\n    \"\"url\"\": \"\"https://example.com\"\"\n  }\n}\""
+        );
+    }
+
+    // HasTsvStringList.................................................................................................
+
+    @Test
+    public void testTsvStringList() {
+        this.tsvStringListAndCheck(
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
+            "\"{\n  \"\"type\"\": \"\"text\"\",\n  \"\"value\"\": \"\"ABC\"\"\n}\"\t" +
+                "\t" +
+                "\"{\n  \"\"type\"\": \"\"hyperlink\"\",\n  \"\"value\"\": {\n    \"\"url\"\": \"\"https://example.com\"\"\n  }\n}\""
+        );
+    }
+
+    @Override
+    public TextNodeList createHasCsvStringListPipeStringListSemiColonStringListTsvStringList() {
+        return TextNodeList.EMPTY.concat(
+                TextNode.text("ABC")
+            ).concat(null)
+            .concat(
+                TextNode.hyperlink(ABSOLUTE_URL)
+            );
     }
 
     // class............................................................................................................
