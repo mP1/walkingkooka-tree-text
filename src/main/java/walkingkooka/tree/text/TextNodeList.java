@@ -76,7 +76,7 @@ public final class TextNodeList extends AbstractList<TextNode>
     }
 
     /**
-     * Handles converting individual {@link String} including null / empty into {@link TextNode} instance.
+     * Handles converting individual {@link String} including null / empty into nullable {@link TextNode} instance.
      * <br>
      * This exists primarily to support SpreadsheetCell#fromDelimiterStringList
      */
