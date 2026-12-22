@@ -97,7 +97,7 @@ public final class TextStylePropertiesMapEntrySetIteratorTest implements Iterato
     }
 
     private void iterateAndCheck2(final Map<TextStylePropertyName<?>, Object> values) {
-        final List<Entry<TextStylePropertyName<?>, Object>> entries = Lists.autoExpandArray();
+        final List<Entry<TextStylePropertyName<?>, Object>> entries = Lists.autoExpand();
 
         for (final Entry<TextStylePropertyName<?>, Object> entry : values.entrySet()) {
             entries.set(
