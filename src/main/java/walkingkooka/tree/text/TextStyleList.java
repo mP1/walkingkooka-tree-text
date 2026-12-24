@@ -24,6 +24,7 @@ import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringLi
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
+import walkingkooka.text.CharSequences;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
@@ -37,7 +38,8 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 /**
- * A {@link List} that holds non-null {@link TextStyle textStyle}.
+ * A {@link List} that holds nullable {@link TextStyle textStyle}. Note that {@link #setElements(Collection)} translates
+ * {@link TextStyle#EMPTY} into nulls.
  */
 public final class TextStyleList extends AbstractList<TextStyle>
     implements ImmutableListDefaults<TextStyleList, TextStyle>,
@@ -49,8 +51,11 @@ public final class TextStyleList extends AbstractList<TextStyle>
 
         return EMPTY.setElements(
             stringLikeList.stream()
-                .map(TextStyle::parse)
-                .collect(Collectors.toList())
+                .map(
+                    (final String string) -> CharSequences.isNullOrEmpty(string) ?
+                        null :
+                        TextStyle.parse(string)
+                ).collect(Collectors.toList())
         );
     }
 
@@ -74,18 +79,36 @@ public final class TextStyleList extends AbstractList<TextStyle>
 
     @Override
     public void elementCheck(final TextStyle node) {
-        Objects.requireNonNull(node, "Includes null TextStyle");
+        // nulls allowed
     }
-    
+
     @Override
     public TextStyleList setElements(final Collection<TextStyle> elements) {
-        return (TextStyleList)
-            this.setElementsMaybeCreate(
-                elements,
-                (final Collection<TextStyle> collection) -> collection instanceof TextStyleList,
-                this::elementCheck,
-                this::replaceTextStyles
-            );
+        final TextStyleList textStyleList;
+
+        if (elements instanceof TextStyleList) {
+            textStyleList = (TextStyleList) elements;
+        } else {
+            Objects.requireNonNull(elements, "elements");
+            List<TextStyle> copy = Lists.array();
+
+            // translate TextStyle#EMPTY into null
+            for (final TextStyle each : elements) {
+                this.elementCheck(each);
+                copy.add(
+                    TextStyle.EMPTY.equals(each) ?
+                        null :
+                        each
+                );
+            }
+
+            textStyleList =
+                this.equals(copy) ?
+                    this :
+                    this.replaceTextStyles(copy);
+        }
+
+        return textStyleList;
     }
 
     @Override
@@ -119,11 +142,14 @@ public final class TextStyleList extends AbstractList<TextStyle>
     public <T extends DelimiterStringList<T>> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
         Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
 
+        // null becomes empty String.
         return (T) delimiterSeparatedValuesKind.empty()
             .setElements(
                 this.stream()
                     .map(
-                        TextStyle::text
+                        (final TextStyle textStyle) -> null != textStyle ?
+                            textStyle.text() :
+                            ""
                     ).collect(Collectors.toList())
             );
     }
