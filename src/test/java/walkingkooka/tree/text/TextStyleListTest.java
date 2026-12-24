@@ -31,7 +31,6 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
-import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -95,27 +94,19 @@ public final class TextStyleListTest implements ImmutableListTesting<TextStyleLi
     // concat...........................................................................................................
 
     @Test
-    public void testConcatWithNullFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> TextStyleList.EMPTY.concat(null)
+    public void testConcatWithNull() {
+        this.concatAndCheck(
+            TextStyleList.EMPTY,
+            null,
+            new TextStyleList(
+                Lists.of(
+                    (TextStyle) null
+                )
+            )
         );
     }
 
     // setElements......................................................................................................
-
-    @Test
-    public void testSetElementsWithNullElementFails() {
-        this.getMessageAndCheck(
-            assertThrows(
-                NullPointerException.class,
-                () -> TextStyleList.EMPTY.setElements(
-                    Arrays.asList((TextStyle) null)
-                )
-            ),
-            "Includes null TextStyle"
-        );
-    }
 
     @Test
     public void testSetElementsWithDifferent() {
@@ -138,6 +129,22 @@ public final class TextStyleListTest implements ImmutableListTesting<TextStyleLi
             ),
             Lists.empty(),
             TextStyleList.EMPTY
+        );
+    }
+
+    @Test
+    public void testSetElementsWithDifferentIncludesNull() {
+        final List<TextStyle> different = Lists.of(
+            DIFFERENT_TEXT_STYLE,
+            null
+        );
+
+        this.setElementsAndCheck(
+            new TextStyleList(
+                Lists.of(TEXT_STYLE)
+            ),
+            different,
+            new TextStyleList(different)
         );
     }
 
@@ -322,7 +329,13 @@ public final class TextStyleListTest implements ImmutableListTesting<TextStyleLi
 
     @Override
     public TextStyleList createJsonNodeMarshallable() {
-        return this.createList();
+        return TextStyleList.EMPTY.setElements(
+            Lists.of(
+                TEXT_STYLE,
+                DIFFERENT_TEXT_STYLE,
+                null
+            )
+        );
     }
 
     @Override
